@@ -1,0 +1,15 @@
+# 영상, 추출 결과, 점구름은 용량이 커서 저장소에 넣지 않음
+01_raw/
+02_runs/
+03_merged/
+logs/
+tools/
+*.mkv
+*.mp4
+*.insv
+*.ply
+*.npz
+*.pt
+*.onnx
+__pycache__/
+*.pyc
