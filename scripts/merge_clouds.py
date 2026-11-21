@@ -75,7 +75,9 @@ order = np.argsort(P[ok, 2])
 img[q[ok][order, 1], q[ok][order, 0]] = C[ok][order]
 for g in json.load(open(os.path.expanduser(a.roads))):          # 도로 중심선을 점 위에 얇게 (정렬 확인용)
     cv2.polylines(img, [px(np.array(g))], False, (60, 60, 60), 1, cv2.LINE_AA)
-for T, col in zip(trajs, [(0, 0, 230), (0, 140, 255), (200, 0, 160), (0, 160, 0)]):
+COLS = [(0, 0, 230), (0, 140, 255), (200, 0, 160), (0, 160, 0), (230, 120, 0), (120, 60, 0), (160, 160, 0), (90, 90, 90)]
+for i, T in enumerate(trajs):
+    col = COLS[i % len(COLS)]
     cv2.polylines(img, [px(T)], False, col, 3, cv2.LINE_AA)
 bar = int(20 * k)
 cv2.line(img, (30, Hd - 30), (30 + bar, Hd - 30), (0, 0, 0), 4)
