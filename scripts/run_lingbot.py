@@ -30,6 +30,8 @@ p.add_argument("--overlap_keyframes", type=int, default=8)
 p.add_argument("--use_sdpa", action="store_true")
 p.add_argument("--compile", action="store_true", help="torch.compile + CUDA graph (streaming 전용, 준비 30~60초 추가)")
 p.add_argument("--camera_num_iterations", type=int, default=4)
+p.add_argument("--offload", default="auto", choices=["auto", "on", "off"],
+               help="windowed: 입력 사진과 구간별 결과를 CPU 메모리에 둠 (긴 영상 GPU 메모리 부족 방지). auto = 5000장 넘으면 켬")
 a = p.parse_args()
 
 sys.path.insert(0, a.lb)
@@ -49,12 +51,14 @@ ns = SimpleNamespace(mode=a.mode, image_size=518, patch_size=14, enable_3d_rope=
 model = D.load_model(ns, device)
 dtype = torch.bfloat16
 model.aggregator = model.aggregator.to(dtype=dtype)
-images = images.to(device)
 S = images.shape[0]
+offload = a.mode == "windowed" and (a.offload == "on" or (a.offload == "auto" and S > 5000))
+if not offload:
+    images = images.to(device)   # offload면 사진은 CPU에 두고 구간마다 GPU로 옮김
 kf = a.keyframe_interval
 if kf is None:
     kf = (S + 319) // 320 if (a.mode == "streaming" and S > 320) else 1
-print(f"frames={S}, mode={a.mode}, keyframe_interval={kf}, load {time.time()-t0:.1f}s")
+print(f"frames={S}, mode={a.mode}, keyframe_interval={kf}, offload={'on' if offload else 'off'}, load {time.time()-t0:.1f}s")
 if a.compile and a.mode == "streaming":
     tw = time.time()
     sc = min(8, S - 1)
@@ -71,7 +75,8 @@ with torch.no_grad(), torch.amp.autocast("cuda", dtype=dtype):
     else:
         pred = model.inference_windowed(images, window_size=a.window_size, overlap_size=16,
                                         overlap_keyframes=a.overlap_keyframes, num_scale_frames=8,
-                                        keyframe_interval=kf)
+                                        keyframe_interval=kf,
+                                        output_device=torch.device("cpu") if offload else None)
 print(f"inference {time.time()-t0:.1f}s, GPU peak {torch.cuda.max_memory_allocated()/1e9:.1f} GB")
 
 pred, _ = D.postprocess(pred, images)

@@ -41,6 +41,7 @@ p.add_argument("--georef", action="store_true",
                help="geo/georef.npz(OSM 지도 정렬) 적용: 이동 거리 크기 보정 + 지도 좌표(ENU)로 저장 (map_enu.ply)")
 p.add_argument("--pair", action="store_true",
                help="pair/pair_correction.npz(다른 영상에 맞춘 프레임별 보정, pair_align.py) 적용. --georef 필요")
+p.add_argument("--seg", action="store_true", help="RUN/seg/*.png 의미 라벨을 점마다 붙임 (seg_label.py)")
 p.add_argument("--lingbot_K", action="store_true", help="LingBot이 추정한 초점거리 사용 (기본: Femto 캘리브레이션의 실제 초점거리)")
 p.add_argument("--win", type=int, default=61, help="스케일 이동 중앙값 창 (LingBot 프레임 수, 10fps면 61 = 약 6초)")
 a = p.parse_args()
@@ -295,15 +296,24 @@ np.savetxt(os.path.join(RUN, "cloud", TRAJ_NAME),
 uu, vv = np.meshgrid(np.arange(0, W, a.px_step), np.arange(0, H, a.px_step))
 
 
-def dedup(P, Cc):
+def dedup(P, Cc, Lb):
     key = np.floor(P / a.voxel).astype(np.int32)
     _, first = np.unique(np.ascontiguousarray(key).view([("", np.int32)] * 3).ravel(), return_index=True)
-    return P[first], Cc[first]
+    return P[first], Cc[first], Lb[first]
+
+
+def seg_of(path):
+    sp = os.path.join(RUN, "seg", os.path.splitext(os.path.basename(path))[0] + ".png")
+    s = cv2.imread(sp, cv2.IMREAD_UNCHANGED) if os.path.exists(sp) else None
+    if s is None:
+        return np.full((H, W), 255, np.uint8)               # 라벨 없음 = 255
+    return s if s.shape == (H, W) else cv2.resize(s, (W, H), interpolation=cv2.INTER_NEAREST)
 
 
 pts = np.zeros((0, 3), np.float32)
 cols = np.zeros((0, 3), np.uint8)
-buf_p, buf_c = [], []
+labs = np.zeros(0, np.uint8)
+buf_p, buf_c, buf_l = [], [], []
 for i in range(0, S, a.frame_step):
     d = dl[i, vv, uu] * s_use[i]
     m = (cl[i, vv, uu] > a.conf) & (d > 0.3) & (d < a.max_depth)
@@ -314,22 +324,15 @@ for i in range(0, S, a.frame_step):
         img = cv2.resize(cv2.imread(paths[i]), (W, H), interpolation=cv2.INTER_AREA)
         buf_p.append(Xw.astype(np.float32))
         buf_c.append(img[vv[m], uu[m]][:, ::-1])
+        buf_l.append(seg_of(paths[i])[vv[m], uu[m]] if a.seg else np.full(int(m.sum()), 255, np.uint8))
     if len(buf_p) >= 100 or (i + a.frame_step >= S and buf_p):  # 100프레임마다 복셀로 줄여 메모리 절약
-        pts, cols = dedup(np.concatenate([pts] + buf_p), np.concatenate([cols] + buf_c))
-        buf_p, buf_c = [], []
+        pts, cols, labs = dedup(np.concatenate([pts] + buf_p), np.concatenate([cols] + buf_c),
+                                np.concatenate([labs] + buf_l))
+        buf_p, buf_c, buf_l = [], [], []
         print(f"  점구름 {i+1}/{S}프레임: {len(pts):,}점", flush=True)
 
 
-def write_ply(path, xyz, rgb):
-    v = np.empty(len(xyz), dtype=[("x", "<f4"), ("y", "<f4"), ("z", "<f4"),
-                                  ("red", "u1"), ("green", "u1"), ("blue", "u1")])
-    v["x"], v["y"], v["z"] = xyz[:, 0], xyz[:, 1], xyz[:, 2]
-    v["red"], v["green"], v["blue"] = rgb[:, 0], rgb[:, 1], rgb[:, 2]
-    with open(path, "wb") as f:
-        f.write((f"ply\nformat binary_little_endian 1.0\nelement vertex {len(v)}\n"
-                 "property float x\nproperty float y\nproperty float z\n"
-                 "property uchar red\nproperty uchar green\nproperty uchar blue\nend_header\n").encode())
-        f.write(v.tobytes())
+from ply_io import write_ply  # noqa: E402
 
 
 if a.georef:  # 점과 경로는 이미 지도 좌표(ENU)
@@ -337,7 +340,10 @@ if a.georef:  # 점과 경로는 이미 지도 좌표(ENU)
 else:
     AX, HSORT = [0, 2], -pts[:, 1]         # 평면 = x·z, 높은 점 = y 작음
 SUF = "_enu" if a.georef else ""
-write_ply(os.path.join(RUN, "cloud", "map_enu.ply" if a.georef else "map_scaled.ply"), pts, cols)
+write_ply(os.path.join(RUN, "cloud", "map_enu.ply" if a.georef else "map_scaled.ply"), pts, cols,
+          labs if a.seg else None)
+if a.seg:
+    print(f"라벨: 점 {100 * (labs != 255).mean():.1f}%에 라벨 붙음")
 write_ply(os.path.join(RUN, "cloud", f"trajectory{SUF}.ply"), centers.astype(np.float32),
           np.tile(np.array([[255, 0, 0]], np.uint8), (len(centers), 1)))
 

@@ -21,6 +21,7 @@ import cv2
 import numpy as np
 
 from pair_align import load_run, true_K, good_matches, feat_fine, smooth_field, rolling_median, ORB_F
+from ply_io import write_ply
 
 
 def femto_poses(RUN):
@@ -128,17 +129,6 @@ def pnp_x3(PA, ia, fa, fb, KA, KB, VB, nb, a):
     return dict(a=ia, b=nb, n=len(inl), R=RA @ Rab.T, c=cA + RA @ off, sd=sd, off_cam=off)
 
 
-def write_ply(path, xyz, rgb):
-    v = np.empty(len(xyz), dtype=[("x", "<f4"), ("y", "<f4"), ("z", "<f4"), ("red", "u1"), ("green", "u1"), ("blue", "u1")])
-    v["x"], v["y"], v["z"] = xyz[:, 0], xyz[:, 1], xyz[:, 2]
-    v["red"], v["green"], v["blue"] = rgb[:, 0], rgb[:, 1], rgb[:, 2]
-    with open(path, "wb") as f:
-        f.write((f"ply\nformat binary_little_endian 1.0\nelement vertex {len(v)}\n"
-                 "property float x\nproperty float y\nproperty float z\n"
-                 "property uchar red\nproperty uchar green\nproperty uchar blue\nend_header\n").encode())
-        f.write(v.tobytes())
-
-
 def make_cloud(V, Rc, cc, s, a, log):
     """방향 하나의 점구름 (지도 좌표)"""
     H, W = V["depth"].shape[1:]
@@ -150,32 +140,53 @@ def make_cloud(V, Rc, cc, s, a, log):
     mask = cv2.resize(cv2.imread(mpath, cv2.IMREAD_GRAYSCALE), (W, H), interpolation=cv2.INTER_NEAREST) > 0 \
         if os.path.exists(mpath) else np.ones((H, W), bool)
     uu, vv = np.meshgrid(np.arange(0, W, a.px_step), np.arange(0, H, a.px_step))
+    ego_ids = np.zeros(256, bool)                            # 우리 차로 볼 라벨 (가까이 있을 때만)
+    lj = os.path.join(V["run"], "seg", "labels.json")
+    if a.seg and a.ego_dist > 0 and os.path.exists(lj):
+        for i, d in json.load(open(lj)).items():
+            if d["name"].lower() in ("car", "ego vehicle", "car mount"):
+                ego_ids[int(i)] = True
+    n_ego = 0
     rays = np.stack([uu, vv, np.ones_like(uu)], -1).astype(np.float64) @ np.linalg.inv(Kl).T
-    pts, cols, bp, bc = np.zeros((0, 3), np.float32), np.zeros((0, 3), np.uint8), [], []
+    pts, cols, labs, bp, bc, bl = np.zeros((0, 3), np.float32), np.zeros((0, 3), np.uint8), np.zeros(0, np.uint8), [], [], []
 
-    def dedup(P, C):
+    def dedup(P, C, L):
         key = np.floor(P / a.voxel).astype(np.int32)
         _, first = np.unique(np.ascontiguousarray(key).view([("", np.int32)] * 3).ravel(), return_index=True)
-        return P[first], C[first]
+        return P[first], C[first], L[first]
+
+    def seg_of(path):
+        sp = os.path.join(V["run"], "seg", os.path.splitext(os.path.basename(path))[0] + ".png")
+        s = cv2.imread(sp, cv2.IMREAD_UNCHANGED) if (a.seg and os.path.exists(sp)) else None
+        if s is None:
+            return np.full((H, W), 255, np.uint8)
+        return s if s.shape == (H, W) else cv2.resize(s, (W, H), interpolation=cv2.INTER_NEAREST)
 
     for i in range(0, V["S"], a.frame_step):
         d = V["depth"][i][vv, uu].astype(np.float64) * s[i]
         m = (V["conf"][i][vv, uu].astype(np.float32) > a.conf) & (d > 0.3) & (d < a.cloud_max_depth) & mask[vv, uu]
+        if a.seg and ego_ids.any():
+            lab_i = seg_of(V["paths"][i])[vv, uu]
+            ego = ego_ids[lab_i] & (d < a.ego_dist) & m
+            n_ego += int(ego.sum())
+            m &= ~ego
         if m.any():
             Xc = rays[m] * d[m][:, None]
             bp.append((Xc @ Rc[i].T + cc[i]).astype(np.float32))
             img = cv2.resize(cv2.imread(V["paths"][i]), (W, H), interpolation=cv2.INTER_AREA)
             bc.append(img[vv[m], uu[m]][:, ::-1])
+            bl.append(seg_of(V["paths"][i])[vv[m], uu[m]])
         if len(bp) >= 100 or (i + a.frame_step >= V["S"] and bp):
-            pts, cols = dedup(np.concatenate([pts] + bp), np.concatenate([cols] + bc))
-            bp, bc = [], []
+            pts, cols, labs = dedup(np.concatenate([pts] + bp), np.concatenate([cols] + bc), np.concatenate([labs] + bl))
+            bp, bc, bl = [], [], []
     os.makedirs(os.path.join(V["run"], "cloud"), exist_ok=True)
-    write_ply(os.path.join(V["run"], "cloud", "map_enu.ply"), pts, cols)
+    write_ply(os.path.join(V["run"], "cloud", "map_enu.ply"), pts, cols, labs if a.seg else None)
     write_ply(os.path.join(V["run"], "cloud", "trajectory_enu.ply"), cc.astype(np.float32),
               np.tile(np.array([[255, 0, 0]], np.uint8), (len(cc), 1)))
     np.savetxt(os.path.join(V["run"], "cloud", "trajectory_enu.csv"), np.column_stack([np.arange(V["S"]), V["tX"], cc]),
                delimiter=",", fmt="%.4f", header="frame,x3_time_s,x_m,y_m,z_m (ENU)")
-    log(f"  {os.path.basename(V['run'])}: 점 {len(pts):,}개 → cloud/map_enu.ply")
+    log(f"  {os.path.basename(V['run'])}: 점 {len(pts):,}개 → cloud/map_enu.ply"
+        + (f" (라벨 붙은 점 {100 * (labs != 255).mean():.1f}%, 우리 차로 보고 뺀 픽셀 {n_ego:,}개)" if a.seg else ""))
 
 
 def femto_at(PA, tf):
@@ -209,6 +220,9 @@ def main():
     p.add_argument("--frame_step", type=int, default=1)
     p.add_argument("--px_step", type=int, default=2)
     p.add_argument("--voxel", type=float, default=0.03)
+    p.add_argument("--seg", action="store_true", help="RUN/seg/*.png 의미 라벨을 점마다 붙임")
+    p.add_argument("--ego_dist", type=float, default=4.0,
+                   help="(--seg) 카메라에서 이 거리(m) 안의 Car/Ego Vehicle/Car Mount 픽셀은 우리 차 → 점구름에서 뺌. 0이면 안 뺌")
     a = p.parse_args()
     FR = os.path.expanduser(a.femto)
     XP = os.path.expanduser(a.x3).rstrip("/")
