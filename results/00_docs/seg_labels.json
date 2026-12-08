@@ -1,0 +1,522 @@
+{
+ "0": {
+  "name": "Bird",
+  "color": [
+   210,
+   204,
+   195
+  ]
+ },
+ "1": {
+  "name": "Ground Animal",
+  "color": [
+   167,
+   126,
+   94
+  ]
+ },
+ "2": {
+  "name": "Curb",
+  "color": [
+   196,
+   196,
+   196
+  ]
+ },
+ "3": {
+  "name": "Fence",
+  "color": [
+   180,
+   165,
+   180
+  ]
+ },
+ "4": {
+  "name": "Guard Rail",
+  "color": [
+   101,
+   149,
+   176
+  ]
+ },
+ "5": {
+  "name": "Barrier",
+  "color": [
+   173,
+   218,
+   81
+  ]
+ },
+ "6": {
+  "name": "Wall",
+  "color": [
+   190,
+   153,
+   153
+  ]
+ },
+ "7": {
+  "name": "Bike Lane",
+  "color": [
+   148,
+   111,
+   94
+  ]
+ },
+ "8": {
+  "name": "Crosswalk - Plain",
+  "color": [
+   200,
+   200,
+   200
+  ]
+ },
+ "9": {
+  "name": "Curb Cut",
+  "color": [
+   196,
+   196,
+   196
+  ]
+ },
+ "10": {
+  "name": "Parking",
+  "color": [
+   250,
+   170,
+   160
+  ]
+ },
+ "11": {
+  "name": "Pedestrian Area",
+  "color": [
+   149,
+   192,
+   156
+  ]
+ },
+ "12": {
+  "name": "Rail Track",
+  "color": [
+   53,
+   178,
+   165
+  ]
+ },
+ "13": {
+  "name": "Road",
+  "color": [
+   128,
+   64,
+   128
+  ]
+ },
+ "14": {
+  "name": "Service Lane",
+  "color": [
+   173,
+   61,
+   218
+  ]
+ },
+ "15": {
+  "name": "Sidewalk",
+  "color": [
+   244,
+   35,
+   232
+  ]
+ },
+ "16": {
+  "name": "Bridge",
+  "color": [
+   87,
+   68,
+   74
+  ]
+ },
+ "17": {
+  "name": "Building",
+  "color": [
+   230,
+   140,
+   40
+  ]
+ },
+ "18": {
+  "name": "Tunnel",
+  "color": [
+   58,
+   112,
+   227
+  ]
+ },
+ "19": {
+  "name": "Person",
+  "color": [
+   220,
+   20,
+   60
+  ]
+ },
+ "20": {
+  "name": "Bicyclist",
+  "color": [
+   255,
+   0,
+   100
+  ]
+ },
+ "21": {
+  "name": "Motorcyclist",
+  "color": [
+   255,
+   0,
+   100
+  ]
+ },
+ "22": {
+  "name": "Other Rider",
+  "color": [
+   255,
+   0,
+   100
+  ]
+ },
+ "23": {
+  "name": "Lane Marking - Crosswalk",
+  "color": [
+   255,
+   255,
+   255
+  ]
+ },
+ "24": {
+  "name": "Lane Marking - General",
+  "color": [
+   255,
+   255,
+   255
+  ]
+ },
+ "25": {
+  "name": "Mountain",
+  "color": [
+   59,
+   119,
+   71
+  ]
+ },
+ "26": {
+  "name": "Sand",
+  "color": [
+   200,
+   107,
+   92
+  ]
+ },
+ "27": {
+  "name": "Sky",
+  "color": [
+   70,
+   130,
+   180
+  ]
+ },
+ "28": {
+  "name": "Snow",
+  "color": [
+   104,
+   161,
+   120
+  ]
+ },
+ "29": {
+  "name": "Terrain",
+  "color": [
+   152,
+   251,
+   152
+  ]
+ },
+ "30": {
+  "name": "Vegetation",
+  "color": [
+   60,
+   160,
+   40
+  ]
+ },
+ "31": {
+  "name": "Water",
+  "color": [
+   104,
+   211,
+   220
+  ]
+ },
+ "32": {
+  "name": "Banner",
+  "color": [
+   184,
+   126,
+   198
+  ]
+ },
+ "33": {
+  "name": "Bench",
+  "color": [
+   45,
+   165,
+   52
+  ]
+ },
+ "34": {
+  "name": "Bike Rack",
+  "color": [
+   171,
+   152,
+   159
+  ]
+ },
+ "35": {
+  "name": "Billboard",
+  "color": [
+   58,
+   111,
+   42
+  ]
+ },
+ "36": {
+  "name": "Catch Basin",
+  "color": [
+   151,
+   150,
+   78
+  ]
+ },
+ "37": {
+  "name": "CCTV Camera",
+  "color": [
+   147,
+   72,
+   137
+  ]
+ },
+ "38": {
+  "name": "Fire Hydrant",
+  "color": [
+   179,
+   174,
+   125
+  ]
+ },
+ "39": {
+  "name": "Junction Box",
+  "color": [
+   47,
+   120,
+   206
+  ]
+ },
+ "40": {
+  "name": "Mailbox",
+  "color": [
+   152,
+   122,
+   202
+  ]
+ },
+ "41": {
+  "name": "Manhole",
+  "color": [
+   161,
+   194,
+   147
+  ]
+ },
+ "42": {
+  "name": "Phone Booth",
+  "color": [
+   194,
+   53,
+   176
+  ]
+ },
+ "43": {
+  "name": "Pothole",
+  "color": [
+   118,
+   215,
+   42
+  ]
+ },
+ "44": {
+  "name": "Street Light",
+  "color": [
+   210,
+   210,
+   100
+  ]
+ },
+ "45": {
+  "name": "Pole",
+  "color": [
+   153,
+   153,
+   153
+  ]
+ },
+ "46": {
+  "name": "Traffic Sign Frame",
+  "color": [
+   220,
+   220,
+   0
+  ]
+ },
+ "47": {
+  "name": "Utility Pole",
+  "color": [
+   153,
+   153,
+   153
+  ]
+ },
+ "48": {
+  "name": "Traffic Light",
+  "color": [
+   250,
+   170,
+   30
+  ]
+ },
+ "49": {
+  "name": "Traffic Sign (Back)",
+  "color": [
+   220,
+   220,
+   0
+  ]
+ },
+ "50": {
+  "name": "Traffic Sign (Front)",
+  "color": [
+   220,
+   220,
+   0
+  ]
+ },
+ "51": {
+  "name": "Trash Can",
+  "color": [
+   173,
+   57,
+   50
+  ]
+ },
+ "52": {
+  "name": "Bicycle",
+  "color": [
+   119,
+   11,
+   32
+  ]
+ },
+ "53": {
+  "name": "Boat",
+  "color": [
+   204,
+   54,
+   140
+  ]
+ },
+ "54": {
+  "name": "Bus",
+  "color": [
+   0,
+   60,
+   100
+  ]
+ },
+ "55": {
+  "name": "Car",
+  "color": [
+   0,
+   0,
+   230
+  ]
+ },
+ "56": {
+  "name": "Caravan",
+  "color": [
+   0,
+   0,
+   230
+  ]
+ },
+ "57": {
+  "name": "Motorcycle",
+  "color": [
+   0,
+   0,
+   180
+  ]
+ },
+ "58": {
+  "name": "On Rails",
+  "color": [
+   75,
+   84,
+   89
+  ]
+ },
+ "59": {
+  "name": "Other Vehicle",
+  "color": [
+   0,
+   80,
+   200
+  ]
+ },
+ "60": {
+  "name": "Trailer",
+  "color": [
+   55,
+   137,
+   90
+  ]
+ },
+ "61": {
+  "name": "Truck",
+  "color": [
+   0,
+   0,
+   120
+  ]
+ },
+ "62": {
+  "name": "Wheeled Slow",
+  "color": [
+   170,
+   176,
+   88
+  ]
+ },
+ "63": {
+  "name": "Car Mount",
+  "color": [
+   40,
+   40,
+   40
+  ]
+ },
+ "64": {
+  "name": "Ego Vehicle",
+  "color": [
+   40,
+   40,
+   40
+  ]
+ }
+}

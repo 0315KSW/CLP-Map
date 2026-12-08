@@ -1,0 +1,4 @@
+/home/axcenter/Desktop/CLP/02_runs/in1_femto: 기준 (OSM 외곽선 + 입구 GPS)
+/home/axcenter/Desktop/CLP/02_runs/in2_femto: 기준에 맞춤 회전 +10.8°, 이동 (-0.7, -1.1) m, 경로가 기준 경로 0.8 m 안에 든 비율 88%, 거리 중앙값 0.23 m
+의미 라벨: 점 100.0%에 라벨
+합친 점구름 43,204,002개 (3 cm 중복 정리), 범위 동 -29~62, 북 6~51, 높이 -6~21 m
