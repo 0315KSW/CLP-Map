@@ -34,6 +34,23 @@ Windows는 `campus_tour\run.bat` 을 더블클릭한다 (Git이 없으면 GitHub
 - 남은 한계: 그림자, 도보 사진 아래쪽의 장비(노트북·Femto 상자), 차량 사진 아래쪽의 보닛
 - 투어를 다시 만들려면 서버에서 `bash scripts/clp_tour3.sh` (원본 영상·점구름 필요) → 결과 `04_tour/campus_v3/`
 
+## 바로 보기: 2호관 실내 투어 (`indoor_tour/`)
+
+2호관 지하 1층~5층 실내도 저장소만 받으면 볼 수 있다 (약 140 MB).
+
+```bash
+bash indoor_tour/run.sh          # Linux·Mac → http://localhost:8083
+```
+Windows는 `indoor_tour\run.bat` 을 더블클릭한다. 캠퍼스 투어와 같이 켜도 된다 (포트가 다름).
+
+| 탭 | 내용 |
+|---|---|
+| 층별 투어 영상 | 지하 1층~5층, 찍은 길을 따라 손떨림을 없애고 사람을 지운 영상. 왼쪽 위 = 지나는 고른 시점, 오른쪽 아래 = 층 지도 |
+| 3D 점구름 | 지하 1층~5층 점구름 150만 점 (4,320만 점에서 줄임). 층 버튼, 위·아래 자르기(천장 걷어내기), 높이 색 |
+| 3DGS | 찍은 사진 vs 3DGS로 찍지 않은 복도 가운데를 다시 걷는 영상, 학습에 안 쓴 사진으로 비교, 2층 고른 시점 |
+
+- 3DGS로 방향키를 눌러 자유롭게 걷는 1인칭 뷰어(`bash scripts/clp_indoor_view.sh 2`)는 학습한 모델과 GPU(CUDA)가 필요해서 서버에서만 실행된다
+
 ## 4주차 (12/5~12/8): 지도 보정, 시점 다시 고르기, 3D 가우시안 스플래팅
 
 3주차 결과를 보니 한 층 안에서 같은 복도를 다시 지나간 곳이 두 줄로 보였다(오차 누적). 지도를 먼저 바로잡고, 1단계(시점 고르기)를 다시 돌린 뒤,
@@ -304,6 +321,7 @@ data/      osm_roads_enu.json      학교 주변 OSM 도로 중심선 (ENU 미�
            osm_buildings_enu.json  같은 좌표의 OSM 건물 윤곽
 docs/      결과 그림
 campus_tour/  캠퍼스 360 투어 (바로 볼 수 있는 결과물: index.html, tour.json, map.jpg, points.bin, pano_clean/)
+indoor_tour/  2호관 실내 투어 (층별 투어 영상, 3D 점구름, 3DGS 비교)
 ```
 
 서버의 작업 폴더(`~/Desktop/CLP`)는 다음 구조를 쓴다. 영상과 점구름은 용량 때문에 저장소에 넣지 않는다.

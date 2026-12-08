@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2호관 3D 점구름</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1416);--ink:light-dark(#1d2326,#e7eef0);--sub:light-dark(#5b666b,#9fb0b6);--main:light-dark(#0f4c5c,#7cc3d3);--acc:#e36414;--line:light-dark(#e3e8ea,#22302f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+header{padding:18px max(4vw,16px) 8px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+h1{margin:0;font-size:clamp(24px,3.2vw,34px);line-height:1.1;color:var(--main);text-wrap:balance}
+.note{color:var(--sub);font-size:14px}
+</style>
+<header>
+  <h1>2호관 실내 3D 점구름</h1>
+  <span class="note">지하 1층~5층, 두 번 걸으며 찍은 영상으로 만든 지도 · 4,320만 점 중 150만 점 표시</span>
+</header>
+
+<style>
+.stage{position:relative;height:min(72vh,760px);min-height:380px;margin:0 max(4vw,16px);border:1px solid var(--line);border-radius:10px;overflow:hidden;background:light-dark(#f6f8f9,#0a0f10)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);font-size:15px;text-align:center;padding:16px}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--sub);background:light-dark(#ffffffcc,#0e1416cc);padding:4px 8px;border-radius:6px}
+</style>
+<div class="stage" id="stage">
+  <div class="load" id="load">점구름 불러오는 중…</div>
+  <div class="hint">왼쪽 끌기: 돌리기 · 오른쪽 끌기: 옮기기 · 휠: 확대</div>
+</div>
+
+<style>
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 22px;padding:16px max(4vw,16px) 28px}
+.ctl label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}
+.ctl .v{font-weight:400;color:var(--sub);margin-left:6px;white-space:nowrap}
+input[type=range]{width:100%;height:32px;accent-color:var(--acc)}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:14px;min-height:40px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--main);color:var(--bg);border-color:var(--main)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+</style>
+<section class="ctl">
+  <div><label for="zlo">아래 자르기<span class="v" id="zlov"></span></label><input id="zlo" type="range" min="0" max="1000" value="0"></div>
+  <div><label for="zhi">위 자르기 (천장 걷어내기)<span class="v" id="zhiv"></span></label><input id="zhi" type="range" min="0" max="1000" value="1000"></div>
+  <div><label for="ps">점 크기<span class="v" id="psv"></span></label><input id="ps" type="range" min="1" max="12" value="3"></div>
+  <div><label>층 바로 보기</label><div class="btns" id="floors"></div></div>
+  <div><label>색</label><div class="btns"><button id="cRGB" aria-pressed="true">원래 색</button><button id="cZ" aria-pressed="false">높이 색</button></div></div>
+  <div><label>시점</label><div class="btns"><button id="vTop">위에서</button><button id="vIso">비스듬히</button></div></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const stage = $("stage"), load = $("load");
+let pts, geo, mat, renderer, scene, camera, controls, M, colRGB, colZ, lo, hi, ctr;
+const clipLo = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0), clipHi = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+
+async function fetchBin(url) {
+  const r = await fetch(url); const tot = +r.headers.get("Content-Length") || 0;
+  const rd = r.body.getReader(); const parts = []; let got = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length;
+    load.textContent = `점구름 불러오는 중… ${(got / 1e6).toFixed(1)}${tot ? " / " + (tot / 1e6).toFixed(1) : ""} MB`; }
+  const out = new Uint8Array(got); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out;
+}
+function zcolor(t) {  // 낮음 청록 → 높음 주황
+  const a = [15, 76, 92], b = [124, 195, 211], c = [227, 100, 20];
+  const k = t < 0.5 ? t * 2 : (t - 0.5) * 2, p = t < 0.5 ? a : b, q = t < 0.5 ? b : c;
+  return [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k, p[2] + (q[2] - p[2]) * k];
+}
+function setClip() {
+  const z0 = lo[2] + (hi[2] - lo[2]) * $("zlo").value / 1000, z1 = lo[2] + (hi[2] - lo[2]) * $("zhi").value / 1000;
+  clipLo.constant = -(z0 - ctr[2]); clipHi.constant = (z1 - ctr[2]);
+  $("zlov").textContent = (z0 - lo[2]).toFixed(1) + " m"; $("zhiv").textContent = (z1 - lo[2]).toFixed(1) + " m";
+}
+function view(top) {
+  const ext = Math.max(hi[0] - lo[0], hi[1] - lo[1]);
+  if (top) camera.position.set(0, -0.001, ext * 1.1); else camera.position.set(-ext * 0.4, -ext * 0.55, ext * 0.42);
+  controls.target.set(0, 0, 0); controls.update();
+}
+function floorsFromHist() {  // 바닥 높이 = 점이 많이 몰린 높이 (봉우리)
+  const h = M.zhist, e = M.zedges, peaks = [];
+  for (let i = 1; i < h.length - 1; i++) if (h[i] > h[i - 1] && h[i] >= h[i + 1] && h[i] > Math.max(...h) * 0.25) peaks.push((e[i] + e[i + 1]) / 2);
+  const fl = []; for (const z of peaks) if (!fl.length || z - fl[fl.length - 1] > 2.2) fl.push(z);
+  return fl;
+}
+async function main() {
+  M = await (await fetch("meta.json")).json();
+  lo = M.lo; hi = M.hi; ctr = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2];
+  const B = await fetchBin("points.bin");
+  const n = M.n;
+  const dv = new DataView(B.buffer); const P = new Float32Array(n * 3); colRGB = new Float32Array(n * 3); colZ = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const o = i * 9;
+    for (let k = 0; k < 3; k++) {
+      const v = lo[k] + dv.getUint16(o + k * 2, true) / 65535 * (hi[k] - lo[k]);
+      P[i * 3 + k] = v - ctr[k]; colRGB[i * 3 + k] = B[o + 6 + k] / 255;
+    }
+    const c = zcolor((P[i * 3 + 2] + ctr[2] - lo[2]) / (hi[2] - lo[2]));
+    colZ[i * 3] = c[0] / 255; colZ[i * 3 + 1] = c[1] / 255; colZ[i * 3 + 2] = c[2] / 255;
+  }
+  renderer = new THREE.WebGLRenderer({ antialias: false }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.localClippingEnabled = true; stage.prepend(renderer.domElement);
+  scene = new THREE.Scene(); scene.background = new THREE.Color(getComputedStyle(stage).backgroundColor);
+  camera = new THREE.PerspectiveCamera(50, 1, 0.1, 2000); camera.up.set(0, 0, 1);
+  controls = new THREE.OrbitControls(camera, renderer.domElement); controls.enableDamping = true;
+  geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(P, 3)); geo.setAttribute("color", new THREE.BufferAttribute(colRGB, 3));
+  mat = new THREE.PointsMaterial({ size: 0.06, vertexColors: true, sizeAttenuation: true, clippingPlanes: [clipLo, clipHi] });
+  pts = new THREE.Points(geo, mat); scene.add(pts);
+  const resize = () => { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  const ro = new ResizeObserver(resize); ro.observe(stage); resize();
+  setClip(); view(false); load.remove();
+  const loop = () => { controls.update(); renderer.render(scene, camera); requestAnimationFrame(loop); }; loop();
+  // 층 버튼
+  let fl = []; try { fl = (await (await fetch("floors.json")).json()).floors || []; } catch (e) { fl = floorsFromHist(); }
+  const names = ["B1", "1층", "2층", "3층", "4층", "5층", "6층"];
+  const box = $("floors"); const all = document.createElement("button"); all.textContent = "전체"; box.appendChild(all);
+  all.onclick = () => { $("zlo").value = 0; $("zhi").value = 1000; setClip(); };
+  fl.forEach((z, k) => { const b = document.createElement("button"); b.textContent = names[k] || `${k + 1}`;
+    b.onclick = () => { const s = (hi[2] - lo[2]); $("zlo").value = Math.max(0, Math.round((z - 0.3 - lo[2]) / s * 1000)); $("zhi").value = Math.min(1000, Math.round((z + 2.2 - lo[2]) / s * 1000)); setClip(); view(false); };
+    box.appendChild(b); });
+}
+$("zlo").oninput = $("zhi").oninput = () => { if (+$("zlo").value > +$("zhi").value - 5) $("zlo").value = +$("zhi").value - 5; setClip(); };
+$("ps").oninput = () => { mat.size = $("ps").value * 0.02; $("psv").textContent = $("ps").value; };
+$("psv").textContent = $("ps").value;
+$("cRGB").onclick = () => { geo.setAttribute("color", new THREE.BufferAttribute(colRGB, 3)); $("cRGB").setAttribute("aria-pressed", "true"); $("cZ").setAttribute("aria-pressed", "false"); };
+$("cZ").onclick = () => { geo.setAttribute("color", new THREE.BufferAttribute(colZ, 3)); $("cZ").setAttribute("aria-pressed", "true"); $("cRGB").setAttribute("aria-pressed", "false"); };
+$("vTop").onclick = () => view(true); $("vIso").onclick = () => view(false);
+main().catch((e) => { load.textContent = "불러오기 실패: " + e.message; });
+}
+</script>
+</body>
+</html>
