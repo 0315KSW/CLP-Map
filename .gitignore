@@ -13,3 +13,8 @@ tools/
 *.onnx
 __pycache__/
 *.pyc
+# 올리기·작업용 스크립트는 저장소에 넣지 않음
+scripts/clp_agent.sh
+scripts/clp_git_push.sh
+scripts/clp_git_login.sh
+scripts/clp_kas_push.sh

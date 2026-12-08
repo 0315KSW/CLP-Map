@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>경운대 캠퍼스 360 투어 (CLP)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css">
+<script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+ "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+ body{margin:0;font-family:"Malgun Gothic",sans-serif;display:flex;flex-direction:column;height:100vh}
+ #bar{display:flex;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid #ccc;font-size:14px}
+ #bar button{padding:5px 14px;border:1px solid #999;background:#fff;cursor:pointer;border-radius:4px}
+ #bar button.on{background:#1565c0;color:#fff;border-color:#1565c0}
+ #main{flex:1;display:flex;min-height:0}
+ #view{flex:1;position:relative}
+ #pano,#three{position:absolute;inset:0}
+ #three{display:none}
+ #side{width:430px;display:flex;flex-direction:column;border-left:1px solid #ccc}
+ #map{flex:1;cursor:grab;background:#f5f5f5}
+ #info{padding:8px 12px;font-size:13px;line-height:1.55;border-top:1px solid #ccc}
+ .objhs{width:14px;height:14px;border-radius:50%;background:#ffb300;border:2px solid #fff;box-shadow:0 0 3px #000}
+ .objhs span{visibility:visible!important;font-size:12px}
+ #hint{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;padding:6px 10px;
+       font-size:13px;border-radius:4px;pointer-events:none}
+</style></head><body>
+<div id="bar"><b>경운대 캠퍼스 360 투어</b>
+ <button id="b360" class="on">360 보기</button><button id="b3d">3D 보기</button><button id="bwalk">1인칭 걷기</button><span id="spd" style="display:none;font-size:13px">속도 <input id="spdr" type="range" min="0.5" max="8" step="0.1" value="1.5" style="vertical-align:middle;width:110px"> <b id="spdv">1.5</b> m/s</span><button id="bobj">객체 라벨</button>
+ <span id="stat" style="color:#666"></span>
+ <a id="rawlink" style="margin-left:auto;font-size:13px"></a></div>
+<div id="main">
+ <div id="view"><div id="pano"></div><div id="three"></div><div id="hint"></div></div>
+ <div id="side"><canvas id="map"></canvas><div id="info"></div></div>
+</div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+const D = await (await fetch("tour.json")).json();
+const S = D.scenes, wrap = a => ((a + 180) % 360 + 360) % 360 - 180;
+document.getElementById("stat").textContent =
+  `시점 ${S.length}개 · ` + [...new Set(S.map(s => s.shoot))].join(", ");
+
+// ---------- 360
+const scenes = {};
+const RAW = !D.no_raw && new URLSearchParams(location.search).has("raw");      // ?raw = 사람 지우기 전 원본
+const PDIR = RAW ? "pano" : (D.pano_dir || "pano");
+S.forEach(s => scenes[String(s.id)] = {type: "equirectangular", panorama: PDIR + "/" + s.file,
+  northOffset: wrap(-s.nq), hotSpots: s.hot.map(h => ({pitch: -12, yaw: h.yaw, type: "scene",
+    sceneId: String(h.to), targetYaw: "sameAzimuth", text: h.dist + " m"}))});
+const viewer = pannellum.viewer("pano", {default: {firstScene: "0", autoLoad: true, compass: true,
+  sceneFadeDuration: 350, disableKeyboardCtrl: true}, scenes});
+let cur = 0, objOn = false;
+const WALK = {on: false, E: 0, N: 0, z: 0, yaw: 0, pitch: 0, hOff: 0, col: true, keys: {}, still: 0};
+const OBJ = D.objects || [], OBJI = Object.fromEntries(OBJ.map(o => [o.id, o]));
+const OCOL = {"가로등": "#ffb300", "기둥": "#8d6e63", "전신주": "#6d4c41", "표지판": "#e53935", "신호등": "#43a047",
+  "차": "#1e88e5", "트럭": "#1565c0", "버스": "#0d47a1", "벤치": "#7cb342", "쓰레기통": "#546e7a"};
+let shown = [];
+function syncObj() {
+  shown.forEach(id => { try { viewer.removeHotSpot(id); } catch (e) {} }); shown = [];
+  if (!objOn) return;
+  (S[cur].obj || []).forEach((h, k) => { const o = OBJI[h.o]; if (!o) return;
+    const id = "o_" + cur + "_" + k;
+    viewer.addHotSpot({id, pitch: h.pitch, yaw: h.yaw, type: "info", cssClass: "objhs",
+      text: `${o.cls}${o.h ? " · 높이 " + o.h + " m" : ""} · ${h.d} m 앞 · 객체 #${o.id} (시점 ${o.n}곳에서 보임)`});
+    shown.push(id); });
+}
+viewer.on("scenechange", id => { cur = +id; setTimeout(syncObj, 50); });
+document.getElementById("bobj").onclick = () => { objOn = !objOn;
+  document.getElementById("bobj").classList.toggle("on", objOn); syncObj(); };
+if (!OBJ.length) document.getElementById("bobj").style.display = "none";
+
+{ const l = document.getElementById("rawlink");
+  if (D.pano_dir && !D.no_raw) { l.textContent = RAW ? "사람 지운 사진으로 보기" : "원본 사진으로 보기"; l.href = RAW ? "?" : "?raw"; } }
+// ---------- 지도 (위에서 본 점구름 + OSM 건물)
+const cv = document.getElementById("map"), ctx = cv.getContext("2d");
+const mapImg = new Image(); mapImg.src = "map.jpg";
+const M = D.map; let zoom = 1, panX = 0, panY = 0, base = 1;
+function fit() { cv.width = cv.clientWidth; cv.height = cv.clientHeight;
+  base = Math.min(cv.width / (M.hi[0] - M.lo[0]), cv.height / (M.hi[1] - M.lo[1])); }
+const toPx = (E, N) => [(E - M.lo[0]) * base * zoom + panX, cv.height - (N - M.lo[1]) * base * zoom + panY];
+function draw() {
+  if (cv.width !== cv.clientWidth || cv.height !== cv.clientHeight) fit();
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  const [x0, y0] = toPx(M.lo[0], M.hi[1]), [x1, y1] = toPx(M.hi[0], M.lo[1]);
+  if (mapImg.complete) ctx.drawImage(mapImg, x0, y0, x1 - x0, y1 - y0);
+  ctx.strokeStyle = "rgba(255,140,0,.9)"; ctx.lineWidth = 1.5;
+  D.osm.forEach(f => { ctx.beginPath(); for (let i = 0; i < f.length; i += 2) { const p = toPx(f[i], f[i + 1]);
+    i ? ctx.lineTo(...p) : ctx.moveTo(...p); } ctx.closePath(); ctx.stroke(); });
+  if (objOn) OBJ.forEach(o => { const p = toPx(o.E, o.N); ctx.fillStyle = OCOL[o.cls] || "#9c27b0";
+    ctx.fillRect(p[0] - 3, p[1] - 3, 6, 6); });
+  S.forEach(s => { const p = toPx(s.x, s.y); ctx.fillStyle = s.id === cur ? "#d00" : (s.shoot.includes("walk") ? "#2e7d32" : "#1565c0");
+    ctx.beginPath(); ctx.arc(p[0], p[1], s.id === cur ? 6 : 3, 0, 7); ctx.fill(); });
+  const c = S[cur]; let p = toPx(c.x, c.y);
+  let yaw = 0, hf = 100; try { yaw = viewer.getYaw(); hf = viewer.getHfov(); } catch (e) {}
+  let b = (yaw - c.nq) * Math.PI / 180, h = hf * Math.PI / 360;
+  if (WALK.on) { p = toPx(WALK.E, WALK.N); b = WALK.yaw * Math.PI / 180; h = 35 * Math.PI / 180;
+    ctx.fillStyle = "#d00"; ctx.beginPath(); ctx.arc(p[0], p[1], 6, 0, 7); ctx.fill(); }
+  ctx.fillStyle = "rgba(220,0,0,.28)"; ctx.beginPath(); ctx.moveTo(...p);
+  ctx.arc(p[0], p[1], 45, b - h - Math.PI / 2, b + h - Math.PI / 2); ctx.closePath(); ctx.fill();
+  document.getElementById("info").innerHTML =
+    (WALK.on ? `<b>1인칭 걷기</b> · 동 ${WALK.E.toFixed(1)} m, 북 ${WALK.N.toFixed(1)} m · 눈높이 조절 ${WALK.hOff >= 0 ? "+" : ""}${WALK.hOff.toFixed(1)} m · 충돌 ${WALK.col ? "켬" : "끔"}<br>` : "") +
+    `시점 ${c.id} · ${c.shoot} · 영상 ${c.t}초<br>위치 동 ${c.x.toFixed(1)} m, 북 ${c.y.toFixed(1)} m (원점 ${D.origin.join(", ")})` +
+    `<br>이 근처 시점 간격 ${c.gap} m (그 자리에서 둘러본 주변 물체까지 거리)` +
+    `<br><span style="color:#666">지도: 파랑 = 차 촬영, 초록 = 도보, 빨강 = 지금 위치와 보는 방향, 주황 = OSM 건물<br>` +
+    `휠 = 확대, 끌기 = 이동, 점 클릭 = 그 시점으로</span>` +
+    (objOn && OBJ.length ? `<br><b>객체 ${OBJ.length}개</b>: ` + Object.entries(OBJ.reduce((m, o) => (m[o.cls] = (m[o.cls] || 0) + 1, m), {}))
+      .sort((a, b) => b[1] - a[1]).map(([k, n]) => `<span style="color:${OCOL[k] || "#9c27b0"}">■</span>${k} ${n}`).join(" ") : "");
+  requestAnimationFrame(draw);
+}
+let drag = null;
+cv.addEventListener("wheel", e => { e.preventDefault(); const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  const f = e.deltaY < 0 ? 1.25 : 0.8;     // 커서 아래 지점이 그대로 있게 확대·축소
+  panX = mx - (mx - panX) * f; panY = my - cv.height + f * (cv.height + panY - my); zoom *= f; }, {passive: false});
+cv.addEventListener("mousedown", e => drag = {x: e.clientX, y: e.clientY, px: panX, py: panY, moved: false});
+window.addEventListener("mousemove", e => { if (!drag) return; panX = drag.px + e.clientX - drag.x; panY = drag.py + e.clientY - drag.y;
+  if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 4) drag.moved = true; });
+window.addEventListener("mouseup", e => { if (drag && !drag.moved) { const r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+  if (objOn) { let bo = null, bod = 1e9; OBJ.forEach(o => { const p = toPx(o.E, o.N), d = Math.hypot(p[0] - mx, p[1] - my); if (d < bod) { bod = d; bo = o; } });
+    if (bo && bod < 8) { go360(bo.best); drag = null; return; } }
+  let best = -1, bd = 1e9; S.forEach(s => { const p = toPx(s.x, s.y), d = Math.hypot(p[0] - mx, p[1] - my); if (d < bd) { bd = d; best = s.id; } });
+  if (best >= 0 && bd < 15) go360(best); } drag = null; });
+fit(); draw();
+
+// ---------- 3D
+let three = null, three_p = null;
+function init3D() { return three_p || (three_p = init3D_()); }
+async function init3D_() {
+  const el = document.getElementById("three");
+  const ren = new THREE.WebGLRenderer({antialias: false}); ren.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  el.appendChild(ren.domElement);
+  const sc = new THREE.Scene(); sc.background = new THREE.Color(0xf0f0f0);
+  const cam = new THREE.PerspectiveCamera(60, 1, 0.5, 3000); cam.up.set(0, 0, 1); cam.position.set(0, -180, 160);
+  const ctl = new OrbitControls(cam, ren.domElement); ctl.target.set(0, 0, 0); ctl.update();
+  document.getElementById("hint").textContent = "점구름 불러오는 중…";
+  const buf = await (await fetch("points.bin")).arrayBuffer(), n = D.npts;
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(buf, 0, n * 3), 3));
+  g.setAttribute("color", new THREE.BufferAttribute(new Uint8Array(buf, n * 12, n * 3), 3, true));
+  const pmat = new THREE.PointsMaterial({size: 0.12, vertexColors: true}); sc.add(new THREE.Points(g, pmat));
+  const C = D.center, mp = new Float32Array(S.length * 3), mc = new Float32Array(S.length * 3);
+  S.forEach((s, i) => { mp.set([s.x - C[0], s.y - C[1], s.z - C[2] + 0.3], i * 3);
+    mc.set(s.shoot.includes("walk") ? [0.18, 0.49, 0.2] : [0.08, 0.4, 0.75], i * 3); });
+  const mg = new THREE.BufferGeometry();
+  mg.setAttribute("position", new THREE.BufferAttribute(mp, 3)); mg.setAttribute("color", new THREE.BufferAttribute(mc, 3));
+  const markers = new THREE.Points(mg, new THREE.PointsMaterial({size: 9, sizeAttenuation: false, vertexColors: true, depthTest: false}));
+  markers.renderOrder = 1; sc.add(markers);
+  const ray = new THREE.Raycaster(); ray.params.Points.threshold = 1.5;
+  ren.domElement.addEventListener("dblclick", e => { const r = ren.domElement.getBoundingClientRect();
+    ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), cam);
+    const hit = ray.intersectObject(markers)[0]; if (hit) go360(hit.index); });
+  function resize() { const w = el.clientWidth, h = el.clientHeight; ren.setSize(w, h); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  new ResizeObserver(resize).observe(el); resize();
+  document.getElementById("hint").textContent = HINT3D;
+  const wcam = new THREE.PerspectiveCamera(75, 1, 0.05, 1500); wcam.up.set(0, 0, 1);
+  const grid = buildGrid(g.attributes.position.array, n);
+  let last = performance.now();
+  (function loop() { requestAnimationFrame(loop); const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now;
+    if (el.style.display === "none") return;
+    if (WALK.on) { stepWalk(dt, grid); placeCam(wcam); ren.render(sc, wcam); } else { ctl.update(); ren.render(sc, cam); } })();
+  function resize2() { wcam.aspect = el.clientWidth / el.clientHeight; wcam.updateProjectionMatrix(); }
+  new ResizeObserver(resize2).observe(el); resize2();
+  three = {cam, ctl, pmat, ren};
+}
+let MODE = "360";
+async function mode(m) {
+  MODE = m; WALK.on = false;
+  document.getElementById("pano").style.display = m === "360" ? "" : "none";
+  document.getElementById("three").style.display = m !== "360" ? "block" : "none";
+  for (const [b, k] of [["b360", "360"], ["b3d", "3d"], ["bwalk", "walk"]]) document.getElementById(b).classList.toggle("on", m === k);
+  document.getElementById("spd").style.display = m !== "3d" ? "" : "none";
+  document.getElementById("hint").style.display = "";
+  if (m === "360") { viewer.resize(); document.getElementById("hint").textContent = HINT360; return; }
+  await init3D();
+  three.ctl.enabled = m === "3d"; three.pmat.size = m === "walk" ? 0.06 : 0.12;
+  if (m === "walk") startWalk();
+  else document.getElementById("hint").textContent = HINT3D;
+}
+function go360(id, yaw, pitch) { mode("360");
+  if (cur !== id || yaw !== undefined) viewer.loadScene(String(id), pitch ?? "same", yaw ?? "same"); }
+document.getElementById("b360").onclick = () => mode("360");
+document.getElementById("b3d").onclick = () => mode("3d");
+document.getElementById("bwalk").onclick = () => mode("walk");
+
+const spdr = document.getElementById("spdr"), spdv = document.getElementById("spdv");
+spdr.oninput = () => spdv.textContent = (+spdr.value).toFixed(1);
+// ---------- 360 걷기: 보는 방향 앞쪽의 다음 촬영 지점으로 이동
+const HINT360 = "W/↑ 앞으로 · S/↓ 뒤로 · A/D 옆으로 · ←/→ 돌기 · 누르고 있으면 계속 걷기 · 속도 막대 = 걷는 속도 · 마우스 끌기 = 둘러보기";
+const K360 = {}; let pnext = 0, pbusy = false;
+function step360(off) {            // off: 0 앞, 180 뒤, -90 왼쪽, 90 오른쪽 (보는 방향 기준)
+  const c = S[cur]; let vy = 0, vp = 0, hf = 100;
+  try { vy = viewer.getYaw(); vp = viewer.getPitch(); hf = viewer.getHfov(); } catch (e) { return 0; }
+  const vb = vy - c.nq, tb = vb + off;  // 북쪽 기준 방위
+  let best = null, bc = 1e9, bd = 0;
+  for (const s of S) { if (s.id === cur) continue;
+    const dE = s.x - c.x, dN = s.y - c.y, d = Math.hypot(dE, dN); if (d < 0.8 || d > 20) continue;
+    const da = Math.abs(wrap(Math.atan2(dE, dN) * 180 / Math.PI - tb)); if (da > 40) continue;
+    const cost = d * (1 + da / 25); if (cost < bc) { bc = cost; best = s; bd = d; } }
+  if (!best) { document.getElementById("hint").textContent = "그쪽으로는 촬영한 곳이 없음 · " + HINT360; return 0; }
+  pbusy = true; document.getElementById("hint").textContent = `${bd.toFixed(1)} m 이동 · ` + HINT360;
+  if (off === 0) viewer.setHfov(Math.max(50, hf * 0.75), 220);   // 앞으로 갈 때 살짝 다가가는 느낌
+  setTimeout(() => { cur = best.id; viewer.loadScene(String(best.id), vp, wrap(vb + best.nq), hf);
+    setTimeout(() => pbusy = false, 380); }, off === 0 ? 200 : 0);
+  return bd;
+}
+setInterval(() => { if (MODE !== "360") return;
+  const now = performance.now(), dt = 0.05;
+  try { if (K360.ArrowLeft) viewer.setYaw(viewer.getYaw() - 90 * dt, false);
+        if (K360.ArrowRight) viewer.setYaw(viewer.getYaw() + 90 * dt, false); } catch (e) {}
+  if (pbusy || now < pnext) return;
+  const off = (K360.KeyW || K360.ArrowUp) ? 0 : (K360.KeyS || K360.ArrowDown) ? 180 : K360.KeyA ? -90 : K360.KeyD ? 90 : null;
+  if (off === null) return;
+  const d = step360(off), v = +spdr.value * ((K360.ShiftLeft || K360.ShiftRight) ? 3 : 1);
+  pnext = now + Math.max(450, d / v * 1000);       // 실제 거리 ÷ 걷는 속도만큼 기다렸다가 다음 지점
+}, 50);
+window.addEventListener("keydown", e => { if (MODE !== "360") return;
+  if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
+  if (!K360[e.code] && ["KeyW", "KeyS", "KeyA", "KeyD", "ArrowUp", "ArrowDown"].includes(e.code)) pnext = 0;  // 처음 누르면 바로 출발
+  K360[e.code] = true; });
+window.addEventListener("keyup", e => K360[e.code] = false);
+window.addEventListener("blur", () => { for (const k in K360) K360[k] = false; });
+
+// ---------- 1인칭 걷기
+const HINT3D = "점구름 · 끌기 = 회전, 휠 = 확대, 오른쪽 끌기 = 이동 · 파랑/초록 점 더블클릭 = 그 자리 360";
+const HINTW = "W/↑ 앞 · S/↓ 뒤 · A/D 옆걸음 · ←/→ 돌기 · 마우스 끌기 = 둘러보기 · Shift = 달리기 · -/+ 속도 · " +
+  "Q/E 눈높이 · C 충돌 켬/끔 · Space = 가까운 360 사진으로";
+function nearScenes(E, N, k) { return S.map(s => [Math.hypot(s.x - E, s.y - N), s]).sort((a, b) => a[0] - b[0]).slice(0, k); }
+function groundZ(E, N) {   // 가까운 시점들의 카메라 높이를 거리 가중 평균 = 눈높이
+  let w = 0, z = 0; for (const [d, s] of nearScenes(E, N, 4)) { const q = 1 / (d + 0.5) ** 2; w += q; z += q * s.z; } return z / w; }
+function startWalk() {
+  const c = S[cur]; let b = 0, pt = 0; try { b = viewer.getYaw() - c.nq; pt = viewer.getPitch(); } catch (e) {}
+  Object.assign(WALK, {on: true, E: c.x, N: c.y, yaw: b, pitch: Math.max(-60, Math.min(60, pt)), z: c.z, still: 0});
+  document.getElementById("hint").textContent = HINTW;
+}
+function placeCam(cam) { const C = D.center, y = WALK.yaw * Math.PI / 180, p = WALK.pitch * Math.PI / 180;
+  cam.position.set(WALK.E - C[0], WALK.N - C[1], WALK.z + WALK.hOff - C[2]);
+  cam.lookAt(cam.position.x + Math.sin(y) * Math.cos(p), cam.position.y + Math.cos(y) * Math.cos(p), cam.position.z + Math.sin(p)); }
+// 충돌 칸: 0.3 m 칸마다 바닥(최저점) 위 0.4~2.0 m 에 점이 4개 이상 = 벽·차·기둥. 촬영 경로 1.2 m 안은 비움(촬영자·팀원 점)
+function buildGrid(P, n) { const R = 0.3; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (let i = 0; i < n; i++) { const x = P[3 * i], y = P[3 * i + 1]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  const W = Math.ceil((x1 - x0) / R) + 1, H = Math.ceil((y1 - y0) / R) + 1, zmin = new Float32Array(W * H).fill(1e9), cnt = new Uint16Array(W * H);
+  const cell = i => Math.floor((P[3 * i] - x0) / R) + W * Math.floor((P[3 * i + 1] - y0) / R);
+  for (let i = 0; i < n; i++) { const k = cell(i); if (P[3 * i + 2] < zmin[k]) zmin[k] = P[3 * i + 2]; }
+  for (let i = 0; i < n; i++) { const k = cell(i), dz = P[3 * i + 2] - zmin[k]; if (dz > 0.4 && dz < 2.0 && cnt[k] < 60000) cnt[k]++; }
+  const block = new Uint8Array(W * H); for (let k = 0; k < W * H; k++) block[k] = cnt[k] >= 4;
+  const C = D.center, byShoot = {};
+  S.forEach(s => (byShoot[s.shoot] = byShoot[s.shoot] || []).push(s));
+  for (const arr of Object.values(byShoot)) { arr.sort((a, b) => a.t - b.t);
+    for (let i = 0; i < arr.length; i++) { const a = arr[i], b = arr[Math.min(i + 1, arr.length - 1)];
+      const L = Math.hypot(b.x - a.x, b.y - a.y); if (L > 15) continue;
+      for (let t = 0; t <= L; t += 0.2) { const x = a.x + (b.x - a.x) * (L ? t / L : 0) - C[0], y = a.y + (b.y - a.y) * (L ? t / L : 0) - C[1];
+        for (let dx = -4; dx <= 4; dx++) for (let dy = -4; dy <= 4; dy++) { if (dx * dx + dy * dy > 16) continue;
+          const gx = Math.floor((x - x0) / R) + dx, gy = Math.floor((y - y0) / R) + dy;
+          if (gx >= 0 && gy >= 0 && gx < W && gy < H) block[gx + W * gy] = 0; } } } }
+  return {R, x0, y0, W, H, block};
+}
+function blocked(g, E, N) { const C = D.center, gx = Math.floor((E - C[0] - g.x0) / g.R), gy = Math.floor((N - C[1] - g.y0) / g.R);
+  if (gx < 0 || gy < 0 || gx >= g.W || gy >= g.H) return false;
+  for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) { const x = gx + dx, y = gy + dy;   // 몸 반지름 약 0.3 m
+    if (x >= 0 && y >= 0 && x < g.W && y < g.H && g.block[x + g.W * y]) return true; } return false; }
+function stepWalk(dt, g) {
+  const K = WALK.keys, on = (...c) => c.some(k => K[k]);
+  if (on("ArrowLeft")) WALK.yaw -= 90 * dt; if (on("ArrowRight")) WALK.yaw += 90 * dt;
+  const f = (on("KeyW", "ArrowUp") ? 1 : 0) - (on("KeyS", "ArrowDown") ? 1 : 0), r = (on("KeyD") ? 1 : 0) - (on("KeyA") ? 1 : 0);
+  if (on("KeyQ")) WALK.hOff -= 1.0 * dt; if (on("KeyE")) WALK.hOff += 1.0 * dt;
+  if (!f && !r) { WALK.still += dt; return; } WALK.still = 0;
+  const v = +spdr.value * (on("ShiftLeft", "ShiftRight") ? 3 : 1) * dt / Math.hypot(f, r), y = WALK.yaw * Math.PI / 180;
+  const dE = (Math.sin(y) * f + Math.cos(y) * r) * v, dN = (Math.cos(y) * f - Math.sin(y) * r) * v;
+  const stuck = WALK.col && blocked(g, WALK.E, WALK.N);         // 이미 벽 안이면 빠져나가게 둠
+  const ok = (E, N) => !WALK.col || stuck || !blocked(g, E, N);
+  if (ok(WALK.E + dE, WALK.N + dN)) { WALK.E += dE; WALK.N += dN; }
+  else if (ok(WALK.E + dE, WALK.N)) WALK.E += dE;               // 벽을 따라 미끄러지기
+  else if (ok(WALK.E, WALK.N + dN)) WALK.N += dN;
+  WALK.z += (groundZ(WALK.E, WALK.N) - WALK.z) * Math.min(1, 4 * dt);
+}
+window.addEventListener("keydown", e => { if (!WALK.on) return;
+  if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Space"].includes(e.code)) e.preventDefault();
+  WALK.keys[e.code] = true;
+  if (e.code === "Minus") { spdr.value = Math.max(0.5, +spdr.value - 0.5); spdr.oninput(); }
+  if (e.code === "Equal") { spdr.value = Math.min(8, +spdr.value + 0.5); spdr.oninput(); }
+  if (e.code === "KeyC") WALK.col = !WALK.col;
+  if (e.code === "Space") { const [d, s] = nearScenes(WALK.E, WALK.N, 1)[0];
+    if (d < 6) { cur = s.id; go360(s.id, wrap(WALK.yaw + s.nq), WALK.pitch); }
+    else document.getElementById("hint").textContent = `가까운 360 사진이 ${d.toFixed(0)} m 떨어져 있음 · ` + HINTW; } });
+window.addEventListener("keyup", e => WALK.keys[e.code] = false);
+window.addEventListener("blur", () => WALK.keys = {});
+{ let lk = null; const el = document.getElementById("three");
+  el.addEventListener("mousedown", e => { if (WALK.on) lk = {x: e.clientX, y: e.clientY, yaw: WALK.yaw, p: WALK.pitch}; });
+  window.addEventListener("mousemove", e => { if (!lk) return; WALK.yaw = lk.yaw + (e.clientX - lk.x) * 0.25;
+    WALK.pitch = Math.max(-80, Math.min(80, lk.p - (e.clientY - lk.y) * 0.25)); });
+  window.addEventListener("mouseup", () => lk = null); }
+mode("360");
+</script></body></html>
