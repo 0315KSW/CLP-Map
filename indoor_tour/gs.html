@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2호관 2층 서쪽 날개 3DGS 걷기</title>
+<style>
+ html,body{margin:0;height:100%;overflow:hidden;background:#111;font-family:"Malgun Gothic","Noto Sans KR",sans-serif}
+ #view{position:absolute;inset:0}
+ #ui{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap;gap:6px;z-index:10}
+ #ui button{font:inherit;font-size:13px;padding:5px 12px;border:1px solid #888;border-radius:6px;background:rgba(255,255,255,.92);cursor:pointer}
+ #help{position:absolute;left:10px;bottom:10px;z-index:10;background:rgba(0,0,0,.6);color:#fff;font-size:13px;line-height:1.6;padding:8px 12px;border-radius:6px;max-width:560px}
+ #msg{position:absolute;inset:0;display:grid;place-items:center;color:#ddd;font-size:15px;z-index:5;pointer-events:none}
+</style>
+<script type="importmap">{"imports":{
+ "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+ "@mkkellogg/gaussian-splats-3d":"https://cdn.jsdelivr.net/npm/@mkkellogg/gaussian-splats-3d@0.4.7/build/gaussian-splats-3d.module.js"}}</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="msg">3DGS 모델 불러오는 중…</div>
+<div id="ui">
+ <button data-p="south">복도 남쪽에서 시작</button>
+ <button data-p="junction">갈림길</button>
+ <button data-p="top">위에서 보기</button>
+ <button id="lite"></button>
+</div>
+<div id="help">
+ <b>2호관 2층 서쪽 날개 (3D 가우시안 스플래팅)</b><br>
+ W·S 또는 ↑·↓ = 앞뒤로 걷기 · A·D 또는 ←·→ = 옆으로 · Q·E = 위아래 · 마우스 끌기 = 둘러보기 · Shift = 빨리<br>
+ 찍은 사진으로 학습한 장면이라 찍은 적 없는 방향(갈림길 옆 복도 등)과 구간 끝은 흐리게 보입니다.
+</div>
+<script type="module">
+import * as THREE from "three";
+import * as GS from "@mkkellogg/gaussian-splats-3d";
+
+const H = 5.5;   // 2층 바닥(4 m) + 눈높이 1.5 m
+const PRESET = {
+  south:    { pos: [-18.85, 16.0, H], look: [-18.85, 17.0, H] },
+  junction: { pos: [-18.85, 34.0, H], look: [-18.7, 35.0, H] },
+  top:      { pos: [-19.0, 27.0, 30], look: [-19.0, 27.5, 5] },
+};
+const viewer = new GS.Viewer({
+  rootElement: document.getElementById("view"),
+  cameraUp: [0, 0, 1],
+  initialCameraPosition: [-18.85, 16.0, H],
+  initialCameraLookAt: [-18.85, 17.0, H],
+  sharedMemoryForWorkers: false,
+  sphericalHarmonicsDegree: 0,
+  antialiased: false,
+});
+const msg = document.getElementById("msg");
+const LITE = new URLSearchParams(location.search).has("lite");   // 느린 컴퓨터: 중요한 가우시안 45만 개만
+const lb = document.getElementById("lite");
+lb.textContent = LITE ? "선명하게 보기 (113만 개)" : "느리면: 가볍게 보기 (45만 개)";
+lb.onclick = () => { location.search = LITE ? "" : "?lite"; };
+msg.textContent = `3DGS 모델 불러오는 중… (${LITE ? "14" : "36"} MB)`;
+viewer.addSplatScene(LITE ? "gs/2f_west_lite.splat" : "gs/2f_west.splat", { format: GS.SceneFormat.Splat, showLoadingUI: false, progressiveLoad: false, splatAlphaRemovalThreshold: 5 })
+  .then(() => { msg.remove(); viewer.start(); setup(); })
+  .catch((e) => { msg.textContent = "불러오기 실패: " + e.message; });
+
+function setup() {
+  const cam = viewer.camera, ctl = viewer.controls;
+  const up = new THREE.Vector3(0, 0, 1);
+  function go(p) {
+    const P = PRESET[p];
+    cam.position.set(...P.pos);
+    const d = new THREE.Vector3(...P.look).sub(cam.position).normalize().multiplyScalar(p === "top" ? 25 : 0.5);
+    ctl.target.copy(cam.position).add(d); ctl.update();
+  }
+  document.querySelectorAll("#ui button").forEach((b) => b.onclick = () => go(b.dataset.p));
+  ctl.minDistance = 0.2; ctl.maxDistance = 40; ctl.rotateSpeed = 0.6; ctl.enablePan = false;
+  const keys = {};
+  const MINE = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "KeyQ", "KeyE", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "ShiftLeft", "ShiftRight"]);
+  // 뷰어 기본 단축키(화살표 = 화면 기울이기·옮기기)보다 먼저 받아서 걷기로 씀
+  addEventListener("keydown", (e) => { if (!MINE.has(e.code)) return; keys[e.code] = true; e.preventDefault(); e.stopImmediatePropagation(); }, true);
+  addEventListener("keyup", (e) => { if (!MINE.has(e.code)) return; keys[e.code] = false; e.stopImmediatePropagation(); }, true);
+  let last = performance.now();
+  (function tick(now) {
+    const dt = Math.min((now - last) / 1000, 0.1); last = now;
+    const v = (keys.ShiftLeft || keys.ShiftRight ? 4 : 1.5) * dt;
+    const f = ctl.target.clone().sub(cam.position); f.z = 0;
+    if (f.lengthSq() < 1e-6) f.set(0, 1, 0);
+    f.normalize();
+    const r = f.clone().cross(up).normalize();
+    const m = new THREE.Vector3();
+    if (keys.KeyW || keys.ArrowUp) m.add(f);
+    if (keys.KeyS || keys.ArrowDown) m.sub(f);
+    if (keys.KeyD || keys.ArrowRight) m.add(r);
+    if (keys.KeyA || keys.ArrowLeft) m.sub(r);
+    if (keys.KeyE) m.z += 1;
+    if (keys.KeyQ) m.z -= 1;
+    if (m.lengthSq() > 0) { m.normalize().multiplyScalar(v); cam.position.add(m); ctl.target.add(m); ctl.update(); }
+    requestAnimationFrame(tick);
+  })(performance.now());
+  go("south");
+  // 처음 몇 초는 정렬이 끝날 때까지 화면을 다시 그림 (가만히 있으면 첫 화면이 비어 보이는 것 방지)
+  let k = 0; const t = setInterval(() => { const e = (k % 2 ? -1 : 1) * 0.001; cam.position.x += e; ctl.target.x += e; ctl.update(); viewer.forceRenderNextFrame(); if (++k > 30) clearInterval(t); }, 500);
+}
+</script>
+</body>
+</html>

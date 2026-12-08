@@ -18,7 +18,7 @@
  #floors{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
  video{max-width:min(100%,1280px);max-height:72vh;background:#000;border-radius:6px}
  .cap{color:var(--sub);font-size:14px;max-width:1100px;text-align:center;line-height:1.6}
- #pc iframe{flex:1;border:0}
+ #pc iframe,#walk iframe{flex:1;border:0}
  #gs{flex-direction:column;align-items:center;padding:12px;gap:12px;overflow:auto}
  #gs img{max-width:min(100%,1280px);border-radius:6px;border:1px solid var(--line)}
  h2{margin:6px 0 0;font-size:17px;color:var(--main)}
@@ -29,7 +29,8 @@
  <b>2호관 실내 투어</b>
  <button data-p="tour" class="on">층별 투어 영상</button>
  <button data-p="pc">3D 점구름</button>
- <button data-p="gs">3DGS: 찍지 않은 위치에서 다시 그리기</button>
+ <button data-p="walk">3DGS 직접 걷기</button>
+ <button data-p="gs">3DGS: 찍은 사진과 비교</button>
 </div>
 
 <div class="pane on" id="tour">
@@ -41,6 +42,8 @@
 </div>
 
 <div class="pane" id="pc"><iframe id="pcf" title="2호관 3D 점구름" data-src="pointcloud.html"></iframe></div>
+
+<div class="pane" id="walk"><iframe id="walkf" title="3DGS 걷기" data-src="gs.html"></iframe></div>
 
 <div class="pane" id="gs">
  <h2>찍은 사진 vs 3DGS로 복도 가운데를 다시 걷기 (2층 서쪽 날개)</h2>
@@ -70,6 +73,8 @@ document.querySelectorAll("#bar button").forEach((b) => b.onclick = () => {
   document.querySelectorAll(".pane").forEach((p) => p.classList.toggle("on", p.id === b.dataset.p));
   if (b.dataset.p !== "tour") vid.pause();
   const f = document.getElementById("pcf"); if (b.dataset.p === "pc" && !f.src) f.src = f.dataset.src;
+  const g = document.getElementById("walkf"); if (b.dataset.p === "walk" && !g.src) { g.src = g.dataset.src; g.onload = () => g.focus(); }
+  if (b.dataset.p === "walk") g.focus();
 });
 </script>
 </body>
