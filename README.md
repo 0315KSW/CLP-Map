@@ -18,7 +18,7 @@ git clone https://github.com/0315KSW/CLP-Map.git
 cd CLP-Map
 bash campus_tour/run.sh          # Linux·Mac → 브라우저에서 http://localhost:8082
 ```
-Windows는 `campus_tour/run.bat` 을 더블클릭한다. 필요한 것은 Python 3와 인터넷(뷰어 라이브러리 pannellum·three.js를 CDN에서 받음)뿐이다.
+Windows는 `campus_tour\run.bat` 을 더블클릭한다 (Git이 없으면 GitHub 저장소 화면의 Code → Download ZIP으로 받아 압축을 풀고 실행해도 된다). 필요한 것은 Python 3와 인터넷(뷰어 라이브러리 pannellum·three.js를 CDN에서 받음)뿐이다.
 `index.html` 을 파일로 바로 열면 브라우저가 `tour.json` 읽기를 막으므로 꼭 위 스크립트(로컬 웹 서버)로 연다.
 
 | 보기 | 조작 |

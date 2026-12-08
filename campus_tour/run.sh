@@ -8,4 +8,4 @@ PY=$(command -v python3 || command -v python) || { echo "Python 3가 필요합�
 URL="http://localhost:$PORT"
 echo "투어 주소: $URL  (끝내려면 Ctrl+C)"
 ( sleep 1; xdg-open "$URL" >/dev/null 2>&1 || open "$URL" >/dev/null 2>&1 ) &
-exec "$PY" -m http.server "$PORT"
+exec "$PY" -m http.server "$PORT" --bind 127.0.0.1
