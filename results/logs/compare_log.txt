@@ -1,0 +1,30 @@
+
+===== 22:31:32 0. flashinfer: lingbot이 쓰는 버전(0.7.5)과 맞는 미리 컴파일된 커널로 다시 시도 =====
+/home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages/tvm_ffi/_optional_torch_c_dlpack.py:194: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+We recommend installing via `pip install torch-c-dlpack-ext`
+  warnings.warn(
+Ignoring incompatible flashinfer-jit-cache package (kernels will be JIT-compiled instead): flashinfer-jit-cache version (0.6.17+cu128) does not match flashinfer version (0.7.5). Run `flashinfer download-kernels` to install matching kernel wheels, or set FLASHINFER_DISABLE_VERSION_CHECK=1 to use the installed version anyway.
+ERROR: No matching distribution found for flashinfer-jit-cache==0.7.5
+>>> flashinfer 여전히 안 됨 → SDPA 사용
+
+===== 22:31:59 1. 비교용 폴더 (원본 사진은 링크로 공유) =====
+
+===== 22:31:59 2. LingBot 2개 동시 실행 =====
+inference 561.6s, GPU peak 22.4 GB
+inference 554.2s, GPU peak 19.6 GB
+
+===== 22:31:59 3. 스케일 보정 + 점구름 (비교용이라 5cm, 2프레임마다) =====
+스케일 모드 height: 사용 스케일 중앙값 28.191 (범위 19.17~34.61), 전체 한 값이면 30.731
+구간 길이 223.1초, 카메라 이동 거리 726.6 m, 평균 속도 11.7 km/h
+점구름: 10,898,822개 (복셀 0.05 m), 범위 x 183.7 m, y 36.9 m, z 322.9 m
+스케일 모드 height: 사용 스케일 중앙값 24.200 (범위 20.62~28.53), 전체 한 값이면 28.854
+  femto_global : 이동 거리 1750.2 m, 평균  28.2 km/h
+  femto_local  : 이동 거리 1719.5 m, 평균  27.7 km/h
+  fused        : 이동 거리 1480.9 m, 평균  23.9 km/h
+구간 길이 223.1초, 카메라 이동 거리 1480.9 m, 평균 속도 23.9 km/h
+점구름: 15,504,772개 (복셀 0.05 m), 범위 x 170.0 m, y 29.4 m, z 284.3 m
+
+===== 22:33:57 4. 경로 떨림 비교 (작을수록 좋음) =====
+femto_104014           떨림 중앙값 0.48 m | 구간별 0.11 0.26 0.46 0.58 0.90 1.18 | 이동 683 m, 평균 11.0 km/h
+femto_104014_win       떨림 중앙값 0.12 m | 구간별 0.09 0.12 0.11 0.09 0.19 0.17 | 이동 705 m, 평균 11.4 km/h
+femto_104014_long      떨림 중앙값 0.42 m | 구간별 0.10 0.24 0.39 0.56 0.73 0.81 | 이동 617 m, 평균 10.0 km/h

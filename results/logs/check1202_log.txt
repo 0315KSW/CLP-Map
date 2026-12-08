@@ -1,0 +1,28 @@
+===== 1. 길이와 같은 시각 장면 비교
+ffmpeg: /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2
+drive_20261202_141540.mkv                     시작 14:15:40  길이   583.6s
+drive_20261202_144644.mkv                     시작 14:46:44  길이   940.6s
+VID_20261202_141541_00_011.insv               시작 14:15:41  길이   584.6s
+VID_20261202_144647_00_012.insv               시작 14:46:47  길이   940.4s
+drive_20261202_141540.mkv ↔ VID_20261202_141541_00_011.insv: Femto 583.6s, X3 584.6s, X3 +1s 늦게 시작, 겹침 582.6s
+drive_20261202_144644.mkv ↔ VID_20261202_144647_00_012.insv: Femto 940.6s, X3 940.4s, X3 +3s 늦게 시작, 겹침 937.6s
+
+완료: /home/axcenter/Desktop/CLP/00_docs/check_20261202/sheet.jpg
+
+===== 2. X3 원본에서 폰 GPS 확인
+[VID_20261202_141541_00_011] GPS 2개, 수신 정상 2개 (100%)
+   시각(한국) 14:15:44 ~ 14:15:46 (2초), 간격 중앙값 1.80초
+   위치 중심 36.167542, 128.467260 (구글 지도에 붙여 넣으면 위치 확인 가능)
+   범위 동서 1 m × 남북 1 m, GPS로 잰 이동 거리 1 m, 고도 113~114 m
+[VID_20261202_144647_00_012] GPS 188개, 수신 정상 188개 (100%)
+   시각(한국) 14:46:49 ~ 14:52:59 (369초), 간격 중앙값 1.00초
+   위치 중심 36.167873, 128.467607 (구글 지도에 붙여 넣으면 위치 확인 가능)
+   범위 동서 127 m × 남북 54 m, GPS로 잰 이동 거리 618 m, 고도 114~140 m
+저장: /home/axcenter/Desktop/CLP/02_runs/gps
+
+-rw-rw-r--  1 axcenter axcenter   192 Dec  2 22:54 VID_20261202_141541_00_011_gps.csv
+-rw-rw-r--  1 axcenter axcenter 12382 Dec  2 22:54 VID_20261202_141541_00_011_gps.png
+-rw-rw-r--  1 axcenter axcenter 14636 Dec  2 22:54 VID_20261202_144647_00_012_gps.csv
+-rw-rw-r--  1 axcenter axcenter 48897 Dec  2 22:54 VID_20261202_144647_00_012_gps.png
+/dev/nvme0n1p3  931G  424G  461G  48% /
+끝

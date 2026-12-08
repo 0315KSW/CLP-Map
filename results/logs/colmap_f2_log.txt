@@ -1,0 +1,136 @@
+
+===== 03:21:24 0. pycolmap (없으면 설치: torch·numpy 안 바뀌는지 먼저 확인) =====
+Would install pycolmap-4.2.1
+Collecting pycolmap
+  Using cached pycolmap-4.2.1-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (11 kB)
+Requirement already satisfied: numpy in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from pycolmap) (2.2.6)
+Downloading pycolmap-4.2.1-cp310-cp310-manylinux_2_28_x86_64.whl (38.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.2/38.2 MB 68.8 MB/s  0:00:00
+Installing collected packages: pycolmap
+Successfully installed pycolmap-4.2.1
+pycolmap 4.2.1
+
+===== 03:21:27 1. COLMAP 자세 다시 구하기 =====
+in1_femto 2층 295~560초: 프레임 2659장 → 0.5초마다 가장 선명한 사진 525장 (960x540)
+특징점 뽑기 끝 (18초)
+앞뒤 15장 맞추기 끝 (21초)
+복원 끝 (36초): 모델 10개 [161, 70, 58, 51, 50, 43, 28, 15, 14, 13], 가장 큰 모델 사진 161/525장, 3D 점 7,938개, 재투영 오차 평균 0.61 px
+지도에 맞춤: COLMAP 단위 → m 크기 x5.941, 기존 경로와 위치 차이 중앙값 19.8 cm, 90% 65.2 cm
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 49324 (\N{HANGUL SYLLABLE SA}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 51652 (\N{HANGUL SYLLABLE JIN}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 51109 (\N{HANGUL SYLLABLE JANG}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 48373 (\N{HANGUL SYLLABLE BOG}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 50896 (\N{HANGUL SYLLABLE WEON}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 50948 (\N{HANGUL SYLLABLE WI}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 52824 (\N{HANGUL SYLLABLE CI}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 52264 (\N{HANGUL SYLLABLE CA}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 51060 (\N{HANGUL SYLLABLE I}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 51473 (\N{HANGUL SYLLABLE JUNG}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 50521 (\N{HANGUL SYLLABLE ANG}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 44050 (\N{HANGUL SYLLABLE GABS}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 44221 (\N{HANGUL SYLLABLE GYEONG}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 47196 (\N{HANGUL SYLLABLE RO}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 44592 (\N{HANGUL SYLLABLE GI}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 51316 (\N{HANGUL SYLLABLE JON}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 51088 (\N{HANGUL SYLLABLE JA}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 49464 (\N{HANGUL SYLLABLE SE}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 51648 (\N{HANGUL SYLLABLE JI}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 46020 (\N{HANGUL SYLLABLE DO}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 50640 (\N{HANGUL SYLLABLE E}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 47582 (\N{HANGUL SYLLABLE MAJ}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 52632 (\N{HANGUL SYLLABLE CUN}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+/home/axcenter/Desktop/CLP/scripts/gs_colmap.py:165: UserWarning: Glyph 46244 (\N{HANGUL SYLLABLE DWI}) missing from font(s) DejaVu Sans.
+  plt.savefig(f"{a.out}/align.png", dpi=90); plt.close()
+끝 (1.6분): /home/axcenter/Desktop/CLP/06_gs/colmap_f2/poses.npz
+
+===== 03:23:03 2. 가우시안 스플래팅 (colmap 자세, 같은 사진) =====
+자세: /home/axcenter/Desktop/CLP/06_gs/colmap_f2/poses.npz 의 사진 161장만, 자세는 COLMAP
+in1_femto 2층: 프레임 161장, 학습 세트 dense 71장, 시험 20장 (8장마다 1장, 학습에서 뺌), 해상도 960x540
+처음 가우시안: 층 점 8,971,570개 → 4 cm로 줄여 5,397,579개
+Femto 깊이: 학습 사진 71장 중 71장 (사진당 유효 픽셀 중앙값 38,971)
+사진 91장 읽음 (2초)
+  [dense] 0/15000 손실 0.1354 (깊이 0.102), 가우시안 5,397,579개, 자세 보정 평균 0.0 cm / 0.00° (1초)
+  [dense] 1000/15000 손실 0.0768 (깊이 0.074), 가우시안 5,215,109개, 자세 보정 평균 0.5 cm / 0.11° (52초)
+  [dense] 2000/15000 손실 0.0922 (깊이 0.087), 가우시안 5,168,999개, 자세 보정 평균 0.7 cm / 0.12° (101초)
+  [dense] 3000/15000 손실 0.0906 (깊이 0.037), 가우시안 5,173,008개, 자세 보정 평균 0.9 cm / 0.13° (150초)
+  [dense] 4000/15000 손실 0.0625 (깊이 0.027), 가우시안 5,222,454개, 자세 보정 평균 1.0 cm / 0.14° (198초)
+  [dense] 5000/15000 손실 0.0816 (깊이 0.039), 가우시안 5,281,737개, 자세 보정 평균 1.1 cm / 0.15° (246초)
+  [dense] 6000/15000 손실 0.0582 (깊이 0.037), 가우시안 5,348,480개, 자세 보정 평균 1.3 cm / 0.16° (296초)
+  [dense] 7000/15000 손실 0.0623 (깊이 0.053), 가우시안 5,396,169개, 자세 보정 평균 1.4 cm / 0.16° (346초)
+  [dense] 8000/15000 손실 0.0232 (깊이 0.021), 가우시안 5,445,675개, 자세 보정 평균 1.4 cm / 0.17° (396초)
+  [dense] 9000/15000 손실 0.0387 (깊이 0.030), 가우시안 5,499,551개, 자세 보정 평균 1.5 cm / 0.17° (444초)
+  [dense] 10000/15000 손실 0.0713 (깊이 0.060), 가우시안 5,526,051개, 자세 보정 평균 1.5 cm / 0.17° (494초)
+  [dense] 11000/15000 손실 0.0325 (깊이 0.016), 가우시안 5,531,542개, 자세 보정 평균 1.5 cm / 0.18° (544초)
+  [dense] 12000/15000 손실 0.0573 (깊이 0.025), 가우시안 5,531,542개, 자세 보정 평균 1.5 cm / 0.18° (592초)
+  [dense] 13000/15000 손실 0.0381 (깊이 0.013), 가우시안 5,531,542개, 자세 보정 평균 1.5 cm / 0.18° (640초)
+  [dense] 14000/15000 손실 0.0398 (깊이 0.022), 가우시안 5,531,542개, 자세 보정 평균 1.5 cm / 0.17° (688초)
+  [dense] 14999/15000 손실 0.0454 (깊이 0.021), 가우시안 5,531,542개, 자세 보정 평균 1.5 cm / 0.18° (737초)
+[dense] 학습 71장 → 시험 20장 PSNR 16.74 dB (밝기 보정 18.48, 자세·밝기 맞춘 뒤 18.45), SSIM 0.774 (0.788, 0.791), 시험 자세 보정 중앙값 2.5 cm / 0.24°, 가우시안 5,531,542개, 12.3분
+[dense] 복도 중앙 축 영상 754장 (60 m), 원래 찍은 위치는 중앙에서 평균 1.03 m (최대 1.61 m) 떨어져 있었음
+axis_compare.jpg: 왼쪽 = 찍은 사진, 가운데 = 같은 자리에서 다시 그림, 오른쪽 = 복도 중앙 축에서 수평으로 본 장면 (찍지 않은 위치)
+
+== in1_femto 2층 가우시안 스플래팅: 같은 시험 사진 20장 ==
+세트 | 학습 사진 | PSNR(dB) | 밝기 보정 | 자세·밝기 맞춘 뒤 | SSIM (맞춘 뒤) | 가우시안
+dense      |   71 | 16.74 | 18.48 | 18.45 | 0.791 | 5,531,542
+전체 13.8분
+
+===== 03:36:53 2. 가우시안 스플래팅 (ours 자세, 같은 사진) =====
+자세: /home/axcenter/Desktop/CLP/06_gs/colmap_f2/poses.npz 의 사진 161장만, 자세는 기존(LingBot)
+in1_femto 2층: 프레임 161장, 학습 세트 dense 71장, 시험 20장 (8장마다 1장, 학습에서 뺌), 해상도 960x540
+처음 가우시안: 층 점 9,092,521개 → 4 cm로 줄여 5,456,257개
+Femto 깊이: 학습 사진 71장 중 71장 (사진당 유효 픽셀 중앙값 38,971)
+사진 91장 읽음 (2초)
+  [dense] 0/15000 손실 0.1332 (깊이 0.131), 가우시안 5,456,257개, 자세 보정 평균 0.0 cm / 0.00° (1초)
+  [dense] 1000/15000 손실 0.0869 (깊이 0.075), 가우시안 5,283,826개, 자세 보정 평균 0.6 cm / 0.30° (51초)
+  [dense] 2000/15000 손실 0.1578 (깊이 0.179), 가우시안 5,198,528개, 자세 보정 평균 1.1 cm / 0.35° (102초)
+  [dense] 3000/15000 손실 0.0914 (깊이 0.028), 가우시안 5,170,388개, 자세 보정 평균 1.4 cm / 0.38° (150초)
+  [dense] 4000/15000 손실 0.0618 (깊이 0.031), 가우시안 5,182,485개, 자세 보정 평균 1.6 cm / 0.40° (194초)
+  [dense] 5000/15000 손실 0.0843 (깊이 0.049), 가우시안 5,217,681개, 자세 보정 평균 1.7 cm / 0.40° (241초)
+  [dense] 6000/15000 손실 0.0468 (깊이 0.029), 가우시안 5,261,406개, 자세 보정 평균 1.9 cm / 0.41° (289초)
+  [dense] 7000/15000 손실 0.0351 (깊이 0.021), 가우시안 5,298,048개, 자세 보정 평균 2.0 cm / 0.42° (338초)
+  [dense] 8000/15000 손실 0.0248 (깊이 0.019), 가우시안 5,341,489개, 자세 보정 평균 2.1 cm / 0.42° (386초)
+  [dense] 9000/15000 손실 0.0458 (깊이 0.023), 가우시안 5,387,777개, 자세 보정 평균 2.2 cm / 0.43° (435초)
+  [dense] 10000/15000 손실 0.0950 (깊이 0.064), 가우시안 5,415,972개, 자세 보정 평균 2.3 cm / 0.43° (483초)
+  [dense] 11000/15000 손실 0.0415 (깊이 0.023), 가우시안 5,427,104개, 자세 보정 평균 2.3 cm / 0.44° (532초)
+  [dense] 12000/15000 손실 0.0542 (깊이 0.019), 가우시안 5,427,104개, 자세 보정 평균 2.4 cm / 0.44° (577초)
+  [dense] 13000/15000 손실 0.0309 (깊이 0.011), 가우시안 5,427,104개, 자세 보정 평균 2.3 cm / 0.44° (623초)
+  [dense] 14000/15000 손실 0.0405 (깊이 0.023), 가우시안 5,427,104개, 자세 보정 평균 2.3 cm / 0.44° (670초)
+  [dense] 14999/15000 손실 0.0490 (깊이 0.017), 가우시안 5,427,104개, 자세 보정 평균 2.4 cm / 0.44° (716초)
+[dense] 학습 71장 → 시험 20장 PSNR 16.14 dB (밝기 보정 17.77, 자세·밝기 맞춘 뒤 18.34), SSIM 0.706 (0.732, 0.774), 시험 자세 보정 중앙값 5.0 cm / 0.62°, 가우시안 5,427,104개, 12.0분
+[dense] 복도 중앙 축 영상 751장 (60 m), 원래 찍은 위치는 중앙에서 평균 1.04 m (최대 1.61 m) 떨어져 있었음
+axis_compare.jpg: 왼쪽 = 찍은 사진, 가운데 = 같은 자리에서 다시 그림, 오른쪽 = 복도 중앙 축에서 수평으로 본 장면 (찍지 않은 위치)
+
+== in1_femto 2층 가우시안 스플래팅: 같은 시험 사진 20장 ==
+세트 | 학습 사진 | PSNR(dB) | 밝기 보정 | 자세·밝기 맞춘 뒤 | SSIM (맞춘 뒤) | 가우시안
+dense      |   71 | 16.14 | 17.77 | 18.34 | 0.774 | 5,427,104
+전체 13.3분
+
+===== 03:50:16 비교 =====
+자세: /home/axcenter/Desktop/CLP/06_gs/colmap_f2/poses.npz 의 사진 161장만, 자세는 COLMAP
+dense      |   71 | 16.74 | 18.48 | 18.45 | 0.791 | 5,531,542
+자세: /home/axcenter/Desktop/CLP/06_gs/colmap_f2/poses.npz 의 사진 161장만, 자세는 기존(LingBot)
+dense      |   71 | 16.14 | 17.77 | 18.34 | 0.774 | 5,427,104
+뷰어: bash /home/axcenter/Desktop/CLP/scripts/clp_gs_view.sh 06_gs/f2_colmap_colmap/dense/params.pt 2 in1_femto 06_gs/colmap_f2/poses.npz

@@ -1,0 +1,1 @@
+/home/axcenter/Desktop/CLP/02_runs/in2_femto: 회전 116.0°, 크기 x1.000, 이동 (19.3, 38.5) m, 경로가 건물 안에 든 비율 100.0%

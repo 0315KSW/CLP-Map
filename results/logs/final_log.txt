@@ -1,0 +1,67 @@
+
+===== 23:16:32 1. [104455] LingBot 구간 처리 방식 =====
+Loading 1844 images...
+/home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages/tvm_ffi/_optional_torch_c_dlpack.py:194: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+We recommend installing via `pip install torch-c-dlpack-ext`
+  warnings.warn(
+Ignoring incompatible flashinfer-jit-cache package (kernels will be JIT-compiled instead): flashinfer-jit-cache version (0.6.17+cu128) does not match flashinfer version (0.7.5). Run `flashinfer download-kernels` to install matching kernel wheels, or set FLASHINFER_DISABLE_VERSION_CHECK=1 to use the installed version anyway.
+Failed to load pretrained weights: [Errno 2] No such file or directory: ''
+Preprocessed images to 518x294 using canonical crop mode
+Building model...
+pretrained_path: 
+Loading checkpoint: /home/axcenter/Desktop/CLP/tools/lingbot-map/checkpoints/lingbot-map.pt
+  Checkpoint loaded.
+frames=1844, mode=windowed, keyframe_interval=1, load 18.5s
+inference 215.4s, GPU peak 17.8 GB
+Moving results to CPU...
+shapes: {'pose_enc': (1844, 9), 'depth': (1844, 294, 518, 1), 'depth_conf': (1844, 294, 518), 'frame_type': (1, 1844), 'is_keyframe': (1, 1844), 'chunk_scales': (16,), 'chunk_transforms': (16, 4, 4), 'extrinsic': (1844, 3, 4), 'intrinsic': (1844, 3, 3)}
+저장: /home/axcenter/Desktop/CLP/02_runs/femto_104455_win/lingbot/pred.npz 1.69 GB
+
+===== 23:20:35 2. [104014] 스케일 보정 + 촘촘한 점구름 =====
+루프 클로저 보정 있음 → 적용
+루프 보정 점구름이 이미 있음 → 건너뜀
+
+===== 23:20:35 2. [104455] 스케일 보정 + 촘촘한 점구름 =====
+카메라 높이: femto_height.txt에서 1.45 m 읽음
+LingBot: 1844프레임, 518x294, depth_conf 분포 p10/p50/p90 = [1.   1.42 8.12]
+점 만들 때 쓰는 초점거리: 실제(캘리브레이션) fy=306.1 (LingBot 중앙값 280.1)
+깊이 K:
+ [[252.2   0.  165.9]
+ [  0.  252.1 146.6]
+ [  0.    0.    1. ]] 
+컬러 K (1080p):
+ [[1.1249e+03 0.0000e+00 9.5630e+02]
+ [0.0000e+00 1.1245e+03 5.3760e+02]
+ [0.0000e+00 0.0000e+00 1.0000e+00]] 
+깊이→컬러 t (mm): [-32.5  -0.9   2.1]
+스케일 모드 height: 사용 스케일 중앙값 15.301 (범위 8.52~22.36), 전체 한 값이면 15.130
+Femto: 유효 픽셀 5,164,124 (89.8%, 필터 끔), 스케일에 쓴 프레임 1763개
+Femto로 추정한 카메라 높이 = 1.68 m (프레임 1763개), 기준 높이 1.45 m 사용 (LingBot 비교 방식 추정값은 참고용)
+구간 | Femto 비율 | 높이(한 값) | 높이(Femto 구간) | 사용 스케일
+    0-  149 |  26.15 |  0.99 m |  1.71 m |  22.20
+  150-  299 |  25.81 |  1.00 m |  1.71 m |  21.91
+  300-  449 |  17.51 |  1.06 m |  1.65 m |  20.64
+  450-  599 |  20.17 |  1.23 m |  1.63 m |  17.79
+  600-  749 |  21.23 |  1.20 m |  1.68 m |  18.47
+  750-  899 |  20.27 |  1.14 m |  1.54 m |  19.23
+  900- 1049 |  16.12 |  1.56 m |  1.62 m |  14.21
+ 1050- 1199 |  13.26 |  1.84 m |  1.67 m |  11.77
+ 1200- 1349 |  11.33 |  2.23 m |  1.68 m |   9.80
+ 1350- 1499 |  10.83 |  2.35 m |  1.71 m |   9.35
+ 1500- 1649 |  10.53 |  1.87 m |  1.30 m |  11.71
+ 1650- 1799 |  10.12 |  2.50 m |  1.70 m |   8.76
+ 1800- 1843 |  10.80 |  2.35 m |  1.67 m |   9.38
+  femto_global : 이동 거리  804.5 m, 평균  15.8 km/h
+  femto_local  : 이동 거리  693.5 m, 평균  13.6 km/h
+  fused        : 이동 거리  629.5 m, 평균  12.3 km/h
+  이상치로 버린 프레임: Femto 264개, 도로면 0개 / 도로면 평면을 못 맞춘 프레임 0개
+구간 길이 183.6초, 카메라 이동 거리 612.0 m, 평균 속도 12.0 km/h
+점구름: 48,252,188개 (복셀 0.03 m), 범위 x 185.1 m, y 30.1 m, z 340.4 m
+
+===== 23:24:00 3. 경로 떨림 비교 (작을수록 좋음) =====
+femto_104014           떨림 중앙값 0.48 m | 구간별 0.11 0.26 0.46 0.58 0.90 1.18 | 이동 683 m, 평균 11.0 km/h
+femto_104014_win       떨림 중앙값 0.11 m | 구간별 0.09 0.11 0.11 0.09 0.18 0.17 | 이동 683 m, 평균 11.0 km/h
+femto_104455           떨림 중앙값 0.39 m | 구간별 0.01 0.17 0.32 0.63 0.73 1.32 | 이동 627 m, 평균 12.3 km/h
+femto_104455_win       떨림 중앙값 0.15 m | 구간별 0.01 0.17 0.16 0.19 0.12 0.23 | 이동 612 m, 평균 12.0 km/h
+-rw-rw-r-- 1 axcenter axcenter 948M Nov 20 22:48 /home/axcenter/Desktop/CLP/02_runs/femto_104014_win/cloud/map_scaled.ply
+-rw-rw-r-- 1 axcenter axcenter 691M Nov 20 23:23 /home/axcenter/Desktop/CLP/02_runs/femto_104455_win/cloud/map_scaled.ply

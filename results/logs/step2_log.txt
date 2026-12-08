@@ -1,0 +1,80 @@
+
+===== 19:50:49 1. LingBot 추론 + 저장 (stride 3 = 10fps, SDPA) =====
+pred.npz 이미 있음 → 건너뜀 (다시 하려면 지우고 실행)
+
+===== 19:50:49 2. Femto만으로 카메라 높이 (기준값) =====
+검사한 깊이 프레임 240개 중 도로면을 찾은 프레임 240개
+유효 깊이 픽셀: 화면 위쪽 절반 39,511 / 아래쪽 절반 718,218
+Femto만으로 잰 카메라 높이: 중앙값 1.44 m (p10 1.40, p90 1.50)
+도로면 점 수 중앙값 2438개, 도로면 점들의 앞쪽 거리 중앙값 2.41 m
+카메라 기울기(도로면 기준) 중앙값 4.3°
+  깊이 프레임    0~: 높이 1.44 m (30프레임)
+  깊이 프레임  450~: 높이 1.44 m (30프레임)
+  깊이 프레임  900~: 높이 1.44 m (30프레임)
+  깊이 프레임 1350~: 높이 1.44 m (30프레임)
+  깊이 프레임 1800~: 높이 1.45 m (30프레임)
+  깊이 프레임 2250~: 높이 1.46 m (30프레임)
+  깊이 프레임 2700~: 높이 1.44 m (30프레임)
+  깊이 프레임 3150~: 높이 1.44 m (30프레임)
+
+===== 19:50:53 3. 스케일 보정 + PLY (카메라 높이 기준, 실제 초점거리) =====
+카메라 높이: femto_height.txt에서 1.44 m 읽음
+LingBot: 1199프레임, 518x294, depth_conf 분포 p10/p50/p90 = [1.   1.49 8.61]
+점 만들 때 쓰는 초점거리: 실제(캘리브레이션) fy=306.1 (LingBot 중앙값 287.4)
+깊이 K:
+ [[252.2   0.  165.9]
+ [  0.  252.1 146.6]
+ [  0.    0.    1. ]] 
+컬러 K (1080p):
+ [[1.1249e+03 0.0000e+00 9.5630e+02]
+ [0.0000e+00 1.1245e+03 5.3760e+02]
+ [0.0000e+00 0.0000e+00 1.0000e+00]] 
+깊이→컬러 t (mm): [-32.5  -0.9   2.1]
+스케일 모드 height: 사용 스케일 중앙값 23.063 (범위 19.27~27.32), 전체 한 값이면 26.030
+Femto: 유효 픽셀 3,393,561 (90.3%, 필터 끔), 스케일에 쓴 프레임 1146개
+Femto로 추정한 카메라 높이 = 1.69 m (프레임 1146개), 기준 높이 1.44 m 사용 (LingBot 비교 방식 추정값은 참고용)
+구간 | Femto 비율 | 높이(한 값) | 높이(Femto 구간) | 사용 스케일
+    0-  149 |  23.44 |  1.87 m |  1.70 m |  20.03
+  150-  299 |  25.15 |  1.76 m |  1.69 m |  21.39
+  300-  449 |  25.70 |  1.71 m |  1.74 m |  21.74
+  450-  599 |  27.55 |  1.64 m |  1.75 m |  22.98
+  600-  749 |  28.24 |  1.62 m |  1.74 m |  23.16
+  750-  899 |  30.49 |  1.44 m |  1.73 m |  26.18
+  900- 1049 |  30.03 |  1.42 m |  1.56 m |  26.15
+ 1050- 1198 |  27.46 |  1.52 m |  1.66 m |  24.93
+  femto_global : 이동 거리  539.9 m, 평균  16.2 km/h
+  femto_local  : 이동 거리  561.2 m, 평균  16.8 km/h
+  fused        : 이동 거리  497.3 m, 평균  14.9 km/h
+  이상치로 버린 프레임: Femto 170개, 도로면 0개 / 도로면 평면을 못 맞춘 프레임 0개
+구간 길이 119.9초, 카메라 이동 거리 497.3 m, 평균 속도 14.9 km/h
+점구름: 6,702,793개 (복셀 0.05 m), 범위 x 168.6 m, y 21.5 m, z 163.8 m
+
+===== 19:51:19 4. 진단: 깊이→컬러 변환 방향 확인 =====
+Femto만으로 잰 카메라 높이 (기준): 1.44 m
+가설별 카메라 높이 (실제 초점거리, Femto 비율 스케일):
+  A (지금 방식): 중앙값 1.69 m (p10 1.02, p90 1.78, 116프레임)  기준 대비 1.18배
+  B (반대 방향): 중앙값 1.06 m (p10 0.98, p90 1.13, 119프레임)  기준 대비 0.74배
+  C (회전 없음): 중앙값 1.33 m (p10 1.24, p90 1.41, 118프레임)  기준 대비 0.92배
+도로면 기울기: LingBot +0.4° / Femto(가설 A로 컬러 좌표 변환) +3.9°
+  (두 값이 비슷하면 깊이→컬러 회전 방향이 맞음)
+
+===== 19:51:20 끝 =====
+/home/axcenter/Desktop/CLP/02_runs/drive01/check:
+total 3.3M
+-rw-rw-r-- 1 axcenter axcenter  568 Nov 20 19:51 diag_scale.txt
+-rw-rw-r-- 1 axcenter axcenter 316K Nov 20 19:50 femto_depth_00060.jpg
+-rw-rw-r-- 1 axcenter axcenter 331K Nov 20 19:50 femto_depth_00585.jpg
+-rw-rw-r-- 1 axcenter axcenter 337K Nov 20 19:50 femto_depth_01485.jpg
+-rw-rw-r-- 1 axcenter axcenter  801 Nov 20 19:50 femto_height.txt
+-rw-rw-r-- 1 axcenter axcenter 250K Nov 20 19:50 overlay_00357.jpg
+-rw-rw-r-- 1 axcenter axcenter 226K Nov 20 19:50 overlay_01797.jpg
+-rw-rw-r-- 1 axcenter axcenter 222K Nov 20 19:50 overlay_03237.jpg
+-rw-rw-r-- 1 axcenter axcenter  54K Nov 20 19:50 scale_per_frame.csv
+-rw-rw-r-- 1 axcenter axcenter 1.3K Nov 20 19:51 scale_report.txt
+-rw-rw-r-- 1 axcenter axcenter 1.6M Nov 20 19:51 topview.png
+
+/home/axcenter/Desktop/CLP/02_runs/drive01/cloud:
+total 96M
+-rw-rw-r-- 1 axcenter axcenter 96M Nov 20 19:51 map_scaled.ply
+-rw-rw-r-- 1 axcenter axcenter 50K Nov 20 19:50 trajectory.csv
+-rw-rw-r-- 1 axcenter axcenter 18K Nov 20 19:51 trajectory.ply

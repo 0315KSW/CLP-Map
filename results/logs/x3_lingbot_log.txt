@@ -1,0 +1,132 @@
+
+===== 01:58:21 1. 360 영상 → 방향별 사진 =====
+[d1] X3 242.8초 중 20.5~242.7초 사용 (= Femto 0.5~222.7초)
+  500장
+  1000장
+  1500장
+  2000장
+  front: 2222장, 안 변하는 영역(가림) 0.0% → /home/axcenter/Desktop/CLP/02_runs/x3_d1_front
+  left: 2222장, 안 변하는 영역(가림) 0.0% → /home/axcenter/Desktop/CLP/02_runs/x3_d1_left
+  right: 2222장, 안 변하는 영역(가림) 0.0% → /home/axcenter/Desktop/CLP/02_runs/x3_d1_right
+[d2] X3 147.8초 중 0.0~147.6초 사용 (= Femto 35.5~183.1초)
+  500장
+  1000장
+  front: 1476장, 안 변하는 영역(가림) 0.0% → /home/axcenter/Desktop/CLP/02_runs/x3_d2_front
+  left: 1476장, 안 변하는 영역(가림) 0.0% → /home/axcenter/Desktop/CLP/02_runs/x3_d2_left
+  right: 1476장, 안 변하는 영역(가림) 0.0% → /home/axcenter/Desktop/CLP/02_runs/x3_d2_right
+
+===== 01:59:34 2. [d1_front] LingBot 구간 처리 (2222장) =====
+Loading 2222 images...
+/home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages/tvm_ffi/_optional_torch_c_dlpack.py:194: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+We recommend installing via `pip install torch-c-dlpack-ext`
+  warnings.warn(
+Ignoring incompatible flashinfer-jit-cache package (kernels will be JIT-compiled instead): flashinfer-jit-cache version (0.6.17+cu128) does not match flashinfer version (0.7.5). Run `flashinfer download-kernels` to install matching kernel wheels, or set FLASHINFER_DISABLE_VERSION_CHECK=1 to use the installed version anyway.
+Failed to load pretrained weights: [Errno 2] No such file or directory: ''
+Preprocessed images to 518x294 using canonical crop mode
+Building model...
+pretrained_path: 
+Loading checkpoint: /home/axcenter/Desktop/CLP/tools/lingbot-map/checkpoints/lingbot-map.pt
+  Checkpoint loaded.
+frames=2222, mode=windowed, keyframe_interval=1, load 16.2s
+inference 260.9s, GPU peak 21.2 GB
+Moving results to CPU...
+shapes: {'pose_enc': (2222, 9), 'depth': (2222, 294, 518, 1), 'depth_conf': (2222, 294, 518), 'frame_type': (1, 2222), 'is_keyframe': (1, 2222), 'chunk_scales': (19,), 'chunk_transforms': (19, 4, 4), 'extrinsic': (2222, 3, 4), 'intrinsic': (2222, 3, 3)}
+저장: /home/axcenter/Desktop/CLP/02_runs/x3_d1_front/lingbot/pred.npz 2.03 GB
+
+===== 02:04:19 2. [d2_front] LingBot 구간 처리 (1476장) =====
+Loading 1476 images...
+/home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages/tvm_ffi/_optional_torch_c_dlpack.py:194: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+We recommend installing via `pip install torch-c-dlpack-ext`
+  warnings.warn(
+Ignoring incompatible flashinfer-jit-cache package (kernels will be JIT-compiled instead): flashinfer-jit-cache version (0.6.17+cu128) does not match flashinfer version (0.7.5). Run `flashinfer download-kernels` to install matching kernel wheels, or set FLASHINFER_DISABLE_VERSION_CHECK=1 to use the installed version anyway.
+Failed to load pretrained weights: [Errno 2] No such file or directory: ''
+Preprocessed images to 518x294 using canonical crop mode
+Building model...
+pretrained_path: 
+Loading checkpoint: /home/axcenter/Desktop/CLP/tools/lingbot-map/checkpoints/lingbot-map.pt
+  Checkpoint loaded.
+frames=1476, mode=windowed, keyframe_interval=1, load 13.6s
+inference 174.7s, GPU peak 16.7 GB
+Moving results to CPU...
+shapes: {'pose_enc': (1476, 9), 'depth': (1476, 294, 518, 1), 'depth_conf': (1476, 294, 518), 'frame_type': (1, 1476), 'is_keyframe': (1, 1476), 'chunk_scales': (13,), 'chunk_transforms': (13, 4, 4), 'extrinsic': (1476, 3, 4), 'intrinsic': (1476, 3, 3)}
+저장: /home/axcenter/Desktop/CLP/02_runs/x3_d2_front/lingbot/pred.npz 1.35 GB
+
+===== 02:07:35 2. [d1_left] LingBot 구간 처리 (2222장) =====
+Loading 2222 images...
+/home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages/tvm_ffi/_optional_torch_c_dlpack.py:194: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+We recommend installing via `pip install torch-c-dlpack-ext`
+  warnings.warn(
+Ignoring incompatible flashinfer-jit-cache package (kernels will be JIT-compiled instead): flashinfer-jit-cache version (0.6.17+cu128) does not match flashinfer version (0.7.5). Run `flashinfer download-kernels` to install matching kernel wheels, or set FLASHINFER_DISABLE_VERSION_CHECK=1 to use the installed version anyway.
+Failed to load pretrained weights: [Errno 2] No such file or directory: ''
+Preprocessed images to 518x294 using canonical crop mode
+Building model...
+pretrained_path: 
+Loading checkpoint: /home/axcenter/Desktop/CLP/tools/lingbot-map/checkpoints/lingbot-map.pt
+  Checkpoint loaded.
+frames=2222, mode=windowed, keyframe_interval=1, load 14.7s
+inference 263.8s, GPU peak 21.2 GB
+Moving results to CPU...
+shapes: {'pose_enc': (2222, 9), 'depth': (2222, 294, 518, 1), 'depth_conf': (2222, 294, 518), 'frame_type': (1, 2222), 'is_keyframe': (1, 2222), 'chunk_scales': (19,), 'chunk_transforms': (19, 4, 4), 'extrinsic': (2222, 3, 4), 'intrinsic': (2222, 3, 3)}
+저장: /home/axcenter/Desktop/CLP/02_runs/x3_d1_left/lingbot/pred.npz 2.03 GB
+
+===== 02:12:21 2. [d1_right] LingBot 구간 처리 (2222장) =====
+Loading 2222 images...
+/home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages/tvm_ffi/_optional_torch_c_dlpack.py:194: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+We recommend installing via `pip install torch-c-dlpack-ext`
+  warnings.warn(
+Ignoring incompatible flashinfer-jit-cache package (kernels will be JIT-compiled instead): flashinfer-jit-cache version (0.6.17+cu128) does not match flashinfer version (0.7.5). Run `flashinfer download-kernels` to install matching kernel wheels, or set FLASHINFER_DISABLE_VERSION_CHECK=1 to use the installed version anyway.
+Failed to load pretrained weights: [Errno 2] No such file or directory: ''
+Preprocessed images to 518x294 using canonical crop mode
+Building model...
+pretrained_path: 
+Loading checkpoint: /home/axcenter/Desktop/CLP/tools/lingbot-map/checkpoints/lingbot-map.pt
+  Checkpoint loaded.
+frames=2222, mode=windowed, keyframe_interval=1, load 14.7s
+inference 263.7s, GPU peak 21.2 GB
+Moving results to CPU...
+shapes: {'pose_enc': (2222, 9), 'depth': (2222, 294, 518, 1), 'depth_conf': (2222, 294, 518), 'frame_type': (1, 2222), 'is_keyframe': (1, 2222), 'chunk_scales': (19,), 'chunk_transforms': (19, 4, 4), 'extrinsic': (2222, 3, 4), 'intrinsic': (2222, 3, 3)}
+저장: /home/axcenter/Desktop/CLP/02_runs/x3_d1_right/lingbot/pred.npz 2.03 GB
+
+===== 02:17:08 2. [d2_left] LingBot 구간 처리 (1476장) =====
+Loading 1476 images...
+/home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages/tvm_ffi/_optional_torch_c_dlpack.py:194: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+We recommend installing via `pip install torch-c-dlpack-ext`
+  warnings.warn(
+Ignoring incompatible flashinfer-jit-cache package (kernels will be JIT-compiled instead): flashinfer-jit-cache version (0.6.17+cu128) does not match flashinfer version (0.7.5). Run `flashinfer download-kernels` to install matching kernel wheels, or set FLASHINFER_DISABLE_VERSION_CHECK=1 to use the installed version anyway.
+Failed to load pretrained weights: [Errno 2] No such file or directory: ''
+Preprocessed images to 518x294 using canonical crop mode
+Building model...
+pretrained_path: 
+Loading checkpoint: /home/axcenter/Desktop/CLP/tools/lingbot-map/checkpoints/lingbot-map.pt
+  Checkpoint loaded.
+frames=1476, mode=windowed, keyframe_interval=1, load 13.6s
+inference 174.6s, GPU peak 16.7 GB
+Moving results to CPU...
+shapes: {'pose_enc': (1476, 9), 'depth': (1476, 294, 518, 1), 'depth_conf': (1476, 294, 518), 'frame_type': (1, 1476), 'is_keyframe': (1, 1476), 'chunk_scales': (13,), 'chunk_transforms': (13, 4, 4), 'extrinsic': (1476, 3, 4), 'intrinsic': (1476, 3, 3)}
+저장: /home/axcenter/Desktop/CLP/02_runs/x3_d2_left/lingbot/pred.npz 1.35 GB
+
+===== 02:20:23 2. [d2_right] LingBot 구간 처리 (1476장) =====
+Loading 1476 images...
+/home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages/tvm_ffi/_optional_torch_c_dlpack.py:194: UserWarning: Failed to JIT torch c dlpack extension, EnvTensorAllocator will not be enabled.
+We recommend installing via `pip install torch-c-dlpack-ext`
+  warnings.warn(
+Ignoring incompatible flashinfer-jit-cache package (kernels will be JIT-compiled instead): flashinfer-jit-cache version (0.6.17+cu128) does not match flashinfer version (0.7.5). Run `flashinfer download-kernels` to install matching kernel wheels, or set FLASHINFER_DISABLE_VERSION_CHECK=1 to use the installed version anyway.
+Failed to load pretrained weights: [Errno 2] No such file or directory: ''
+Preprocessed images to 518x294 using canonical crop mode
+Building model...
+pretrained_path: 
+Loading checkpoint: /home/axcenter/Desktop/CLP/tools/lingbot-map/checkpoints/lingbot-map.pt
+  Checkpoint loaded.
+frames=1476, mode=windowed, keyframe_interval=1, load 13.7s
+inference 174.7s, GPU peak 16.7 GB
+Moving results to CPU...
+shapes: {'pose_enc': (1476, 9), 'depth': (1476, 294, 518, 1), 'depth_conf': (1476, 294, 518), 'frame_type': (1, 1476), 'is_keyframe': (1, 1476), 'chunk_scales': (13,), 'chunk_transforms': (13, 4, 4), 'extrinsic': (1476, 3, 4), 'intrinsic': (1476, 3, 3)}
+저장: /home/axcenter/Desktop/CLP/02_runs/x3_d2_right/lingbot/pred.npz 1.35 GB
+
+-rw-rw-r-- 1 axcenter axcenter 1.9G Nov 21 02:04 /home/axcenter/Desktop/CLP/02_runs/x3_d1_front/lingbot/pred.npz
+-rw-rw-r-- 1 axcenter axcenter 1.9G Nov 21 02:12 /home/axcenter/Desktop/CLP/02_runs/x3_d1_left/lingbot/pred.npz
+-rw-rw-r-- 1 axcenter axcenter 1.9G Nov 21 02:17 /home/axcenter/Desktop/CLP/02_runs/x3_d1_right/lingbot/pred.npz
+-rw-rw-r-- 1 axcenter axcenter 1.3G Nov 21 02:07 /home/axcenter/Desktop/CLP/02_runs/x3_d2_front/lingbot/pred.npz
+-rw-rw-r-- 1 axcenter axcenter 1.3G Nov 21 02:20 /home/axcenter/Desktop/CLP/02_runs/x3_d2_left/lingbot/pred.npz
+-rw-rw-r-- 1 axcenter axcenter 1.3G Nov 21 02:23 /home/axcenter/Desktop/CLP/02_runs/x3_d2_right/lingbot/pred.npz
+끝

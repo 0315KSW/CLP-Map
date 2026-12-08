@@ -1,0 +1,233 @@
+ffmpeg: /usr/bin/ffmpeg  (jpg 인코더: 1)
+
+===== x3_360/20261118_105913_140.mp4 =====
+index=0
+codec_name=h264
+codec_type=video
+width=3840
+height=1920
+r_frame_rate=60000/1001
+nb_frames=8856
+TAG:creation_time=2026-11-18T01:59:13.000000Z
+index=1
+codec_name=aac
+codec_type=audio
+r_frame_rate=0/0
+nb_frames=6926
+TAG:creation_time=2026-11-18T01:59:13.000000Z
+duration=147.747600
+size=1211869481
+TAG:major_brand=isom
+TAG:minor_version=512
+TAG:compatible_brands=isomiso2avc1mp41
+TAG:creation_time=2026-11-18T01:59:13.000000Z
+TAG:make=Insta360
+TAG:model=X3.VIDEO_NORMAL
+TAG:location-eng=+36.1680+128.4671/
+TAG:location=+36.1680+128.4671/
+[vist#0:0/h264 @ 0x62b006dceb90] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x62b006dcc2f0] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_105913_140/eq_10pct_14.8s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x55b364fc0b90] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x55b364fbe2f0] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_105913_140/eq_30pct_44.3s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x5e1017f4ab90] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x5e1017f482f0] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_105913_140/eq_50pct_73.9s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x62bae7a37b90] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x62bae7a352f0] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_105913_140/eq_70pct_103.4s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x55f1fc688b90] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x55f1fc6862f0] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_105913_140/eq_90pct_133.0s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x5d01a5dbbb90] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x5d01a5db9240] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_105913_140/crop_yaw0.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x61d44107ab90] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x61d441078240] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_105913_140/crop_yaw90.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x5792de47db90] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x5792de47b240] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_105913_140/crop_yaw180.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x5bac7f08cb90] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x5bac7f08a240] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_105913_140/crop_yaw-90.jpg.
+Error opening output files: Invalid argument
+
+
+===== x3_360/20261118_110552_070.mp4 =====
+index=0
+codec_name=h264
+codec_type=video
+width=3840
+height=1920
+r_frame_rate=60000/1001
+nb_frames=14556
+TAG:creation_time=2026-11-18T02:05:54.000000Z
+index=1
+codec_name=aac
+codec_type=audio
+r_frame_rate=0/0
+nb_frames=11384
+TAG:creation_time=2026-11-18T02:05:54.000000Z
+duration=242.842600
+size=1985789335
+TAG:major_brand=isom
+TAG:minor_version=512
+TAG:compatible_brands=isomiso2avc1mp41
+TAG:creation_time=2026-11-18T02:05:54.000000Z
+TAG:make=Insta360
+TAG:model=X3.VIDEO_NORMAL
+TAG:location-eng=+36.1680+128.4671/
+TAG:location=+36.1680+128.4671/
+[vist#0:0/h264 @ 0x60d30a176c10] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x60d30a174450] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_110552_070/eq_10pct_24.3s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x5becf201bc10] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x5becf2019450] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_110552_070/eq_30pct_72.9s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x626d1c5ddc10] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x626d1c5db450] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_110552_070/eq_50pct_121.4s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x5dc599e07c10] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x5dc599e05450] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_110552_070/eq_70pct_170.0s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x65331d545c10] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x65331d543450] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_110552_070/eq_90pct_218.6s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x5d6f81dc7c10] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x5d6f81dc53a0] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_110552_070/crop_yaw0.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x5ca5a0ff3c10] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x5ca5a0ff13a0] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_110552_070/crop_yaw90.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x5a0440bb9c10] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x5a0440bb73a0] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_110552_070/crop_yaw180.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x63990edbfc10] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x63990edbd3a0] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_360_20261118_110552_070/crop_yaw-90.jpg.
+Error opening output files: Invalid argument
+
+
+===== x3_flat/20261118_105420_718.mp4 =====
+index=0
+codec_name=h264
+codec_type=video
+width=1080
+height=1920
+r_frame_rate=60000/1001
+nb_frames=8856
+TAG:creation_time=2026-11-18T01:54:23.000000Z
+index=1
+codec_name=aac
+codec_type=audio
+r_frame_rate=0/0
+nb_frames=6926
+TAG:creation_time=2026-11-18T01:54:23.000000Z
+duration=147.747600
+size=776690931
+TAG:major_brand=isom
+TAG:minor_version=512
+TAG:compatible_brands=isomiso2avc1mp41
+TAG:creation_time=2026-11-18T01:54:23.000000Z
+TAG:make=Insta360
+TAG:model=X3.VIDEO_NORMAL
+TAG:location-eng=+36.1680+128.4671/
+TAG:location=+36.1680+128.4671/
+[vist#0:0/h264 @ 0x60ca1187d880] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x60ca1187af20] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_flat_20261118_105420_718/flat_10pct_14.8s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x5a9f31270880] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x5a9f3126df20] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_flat_20261118_105420_718/flat_30pct_44.3s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x5d95f2d19880] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x5d95f2d16f20] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_flat_20261118_105420_718/flat_50pct_73.9s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x57e237485880] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x57e237482f20] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_flat_20261118_105420_718/flat_70pct_103.4s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x5f28341e5880] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x5f28341e2f20] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_flat_20261118_105420_718/flat_90pct_133.0s.jpg.
+Error opening output files: Invalid argument
+
+
+===== x3_flat/20261118_110250_742.mp4 =====
+index=0
+codec_name=h264
+codec_type=video
+width=1080
+height=1920
+r_frame_rate=60000/1001
+nb_frames=14556
+TAG:creation_time=2026-11-18T02:02:54.000000Z
+index=1
+codec_name=aac
+codec_type=audio
+r_frame_rate=0/0
+nb_frames=11384
+TAG:creation_time=2026-11-18T02:02:54.000000Z
+duration=242.842600
+size=1276200730
+TAG:major_brand=isom
+TAG:minor_version=512
+TAG:compatible_brands=isomiso2avc1mp41
+TAG:creation_time=2026-11-18T02:02:54.000000Z
+TAG:make=Insta360
+TAG:model=X3.VIDEO_NORMAL
+TAG:location-eng=+36.1680+128.4671/
+TAG:location=+36.1680+128.4671/
+[vist#0:0/h264 @ 0x5bffd6d7f8f0] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x5bffd6d7d0a0] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_flat_20261118_110250_742/flat_10pct_24.3s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x64d6dbf858f0] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x64d6dbf830a0] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_flat_20261118_110250_742/flat_30pct_72.9s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x5cec673dc8f0] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x5cec673da0a0] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_flat_20261118_110250_742/flat_50pct_121.4s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x60e6a540c8f0] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x60e6a540a0a0] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_flat_20261118_110250_742/flat_70pct_170.0s.jpg.
+Error opening output files: Invalid argument
+[vist#0:0/h264 @ 0x573dd7fe58f0] Decoding requested, but no decoder found for: h264
+[vost#0:0/mjpeg @ 0x573dd7fe30a0] Error initializing a simple filtergraph
+Error opening output file /home/axcenter/Desktop/CLP/02_runs/x3_probe/x3_flat_20261118_110250_742/flat_90pct_218.6s.jpg.
+Error opening output files: Invalid argument
+
+
+Femto 녹화 시각: 20261118_104014 start  20261118_104455 start  
+/home/axcenter/Desktop/CLP/01_raw/x3_360:
+total 3122724
+-rw-rw-r-- 1 axcenter axcenter 1211869481 14:01:38 20261118_105913_140.mp4
+-rw-rw-r-- 1 axcenter axcenter 1985789335 14:02:26 20261118_110552_070.mp4
+
+/home/axcenter/Desktop/CLP/01_raw/x3_flat:
+total 2004788
+-rw-rw-r-- 1 axcenter axcenter  776690931 14:03:11 20261118_105420_718.mp4
+-rw-rw-r-- 1 axcenter axcenter 1276200730 14:01:10 20261118_110250_742.mp4
+끝

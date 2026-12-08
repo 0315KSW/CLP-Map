@@ -1,0 +1,596 @@
+
+===== 18:21:44 0. 영상/시스템 점검 (clp_probe.sh) =====
+완료: /home/axcenter/Desktop/clp_probe.txt
+
+===== 18:21:45 1. conda 환경 lingbot-map =====
+2 channel Terms of Service accepted
+Retrieving notices: ...working... done
+Channels:
+ - defaults
+Platform: linux-64
+Collecting package metadata (repodata.json): ...working... done
+Solving environment: ...working... done
+
+
+==> WARNING: A newer version of conda exists. <==
+    current version: 26.9.4
+    latest version: 26.10.0
+
+Please update conda by running
+
+    $ conda self update
+
+
+
+## Package Plan ##
+
+  environment location: /home/axcenter/miniconda3/envs/lingbot-map
+
+  added / updated specs:
+    - python=3.10
+
+
+The following packages will be downloaded:
+
+    package                    |            build
+    ---------------------------|-----------------
+    ca-certificates-2026.11.5  |       h59cdc77_0         113 KB
+    libnsl-2.0.0               |       h5eee18b_0          31 KB
+    packaging-26.3             |  py310h06a4308_0         329 KB
+    pip-26.2.2                 |     pyhc872135_0         1.1 MB
+    python-3.10.22             |       hd9cb797_1        24.4 MB
+    setuptools-84.2.1          |  py310h06a4308_0         1.0 MB
+    sqlite-3.54.1              |       h795bf6d_0         1.3 MB
+    tk-8.6.15                  |       h54e0aa7_0         3.4 MB
+    wheel-0.48.0               |  py310h06a4308_0          59 KB
+    ------------------------------------------------------------
+                                           Total:        31.8 MB
+
+The following NEW packages will be INSTALLED:
+
+  _libgcc_mutex      pkgs/main/linux-64::_libgcc_mutex-0.1-main 
+  _openmp_mutex      pkgs/main/linux-64::_openmp_mutex-5.1-52_gnu 
+  bzip2              pkgs/main/linux-64::bzip2-1.0.8-h5eee18b_6 
+  ca-certificates    pkgs/main/noarch::ca-certificates-2026.11.5-h59cdc77_0 
+  ld_impl_linux-64   pkgs/main/linux-64::ld_impl_linux-64-2.44-h9e0c5a2_3 
+  libexpat           pkgs/main/linux-64::libexpat-2.10.0-h7354ed3_0 
+  libffi             pkgs/main/linux-64::libffi-3.4.8-h06d3fd0_3 
+  libgcc             pkgs/main/linux-64::libgcc-15.2.0-h69a1729_8 
+  libgcc-ng          pkgs/main/linux-64::libgcc-ng-15.2.0-h166f726_8 
+  libnsl             pkgs/main/linux-64::libnsl-2.0.0-h5eee18b_0 
+  libstdcxx          pkgs/main/linux-64::libstdcxx-15.2.0-h39759b7_8 
+  libuuid            pkgs/main/linux-64::libuuid-1.41.5-h5eee18b_0 
+  libxcb             pkgs/main/linux-64::libxcb-1.17.0-h9b100fa_0 
+  libzlib            pkgs/main/linux-64::libzlib-1.3.2-h47b2149_0 
+  ncurses            pkgs/main/linux-64::ncurses-6.6-hfaaeb4e_0 
+  openssl            pkgs/main/linux-64::openssl-3.5.9-h1b28b03_0 
+  packaging          pkgs/main/linux-64::packaging-26.3-py310h06a4308_0 
+  pip                pkgs/main/noarch::pip-26.2.2-pyhc872135_0 
+  pthread-stubs      pkgs/main/linux-64::pthread-stubs-0.3-h47b2149_2 
+  python             pkgs/main/linux-64::python-3.10.22-hd9cb797_1 
+  readline           pkgs/main/linux-64::readline-8.3-hc2a1206_0 
+  setuptools         pkgs/main/linux-64::setuptools-84.2.1-py310h06a4308_0 
+  sqlite             pkgs/main/linux-64::sqlite-3.54.1-h795bf6d_0 
+  tk                 pkgs/main/linux-64::tk-8.6.15-h54e0aa7_0 
+  tzdata             pkgs/main/noarch::tzdata-2026c-he532380_0 
+  wheel              pkgs/main/linux-64::wheel-0.48.0-py310h06a4308_0 
+  xorg-libx11        pkgs/main/linux-64::xorg-libx11-1.8.14-h65de747_0 
+  xorg-libxau        pkgs/main/linux-64::xorg-libxau-1.0.12-h9b100fa_0 
+  xorg-libxdmcp      pkgs/main/linux-64::xorg-libxdmcp-1.1.5-h9b100fa_0 
+  xorg-xorgproto     pkgs/main/linux-64::xorg-xorgproto-2025.1-h47b2149_0 
+  xz                 pkgs/main/linux-64::xz-5.8.4-h140a991_0 
+  zlib               pkgs/main/linux-64::zlib-1.3.2-h47b2149_0 
+
+
+
+Downloading and Extracting Packages: ...working... done
+Preparing transaction: ...working... done
+Verifying transaction: ...working... done
+Executing transaction: ...working... WARNING conda.conda_pypi.main:notify_conda_pypi_tip(158): 
+  Did you know? You can install many PyPI packages with conda
+  using conda-pypi. Get started:
+    https://bit.ly/4xXYt0B
+
+done
+#
+# To activate this environment, use
+#
+#     $ conda activate lingbot-map
+#
+# To deactivate an active environment, use
+#
+#     $ conda deactivate
+
+
+Channel "defaults" has the following notices:
+  [warning] -- Wed Sep 30 00:00:00 2026
+  Anaconda will stop building new Python 3.10 packages on the main channel after
+  October 31, 2026. Existing Python 3.10 packages will stay available but will
+  no longer get new builds or security fixes. We recommend upgrading to Python
+  3.11 or later. Details: https://www.anaconda.com/docs/reference/policies-pract
+  ices/python-version-support?utm_source=channel_notices
+
+  [info] -- Thu Aug  6 00:00:00 2026
+  main-x (Anaconda's new authenticated channel) is now generally available, with
+  thousands of additional packages from our secure supply chain. Get started at:
+  https://anaconda.com/docs/getting-started/main-x?utm_source=channel_notices
+
+Python 3.10.22
+
+===== 18:21:59 2. PyTorch 2.8.0 + torchvision 0.23.0 (CUDA 12.8) =====
+Looking in indexes: https://download.pytorch.org/whl/cu128
+Collecting torch==2.8.0
+  Downloading torch-2.8.0%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (30 kB)
+Collecting torchvision==0.23.0
+  Downloading torchvision-0.23.0%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting filelock (from torch==2.8.0)
+  Downloading filelock-4.1.0-py3-none-any.whl.metadata (2.0 kB)
+Collecting typing-extensions>=4.10.0 (from torch==2.8.0)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting sympy>=1.13.3 (from torch==2.8.0)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx (from torch==2.8.0)
+  Downloading networkx-3.4.2-py3-none-any.whl.metadata (6.3 kB)
+Collecting jinja2 (from torch==2.8.0)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch==2.8.0)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.8.93 (from torch==2.8.0)
+  Downloading nvidia_cuda_nvrtc_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (88.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 88.0/88.0 MB 24.7 MB/s  0:00:03
+Collecting nvidia-cuda-runtime-cu12==12.8.90 (from torch==2.8.0)
+  Downloading nvidia_cuda_runtime_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (954 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 954.8/954.8 kB 117.2 MB/s  0:00:00
+Collecting nvidia-cuda-cupti-cu12==12.8.90 (from torch==2.8.0)
+  Downloading nvidia_cuda_cupti_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (10.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.2/10.2 MB 35.0 MB/s  0:00:00
+Collecting nvidia-cudnn-cu12==9.10.2.21 (from torch==2.8.0)
+  Downloading nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl (706.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 706.8/706.8 MB 28.1 MB/s  0:00:26
+Collecting nvidia-cublas-cu12==12.8.4.1 (from torch==2.8.0)
+  Downloading nvidia_cublas_cu12-12.8.4.1-py3-none-manylinux_2_27_x86_64.whl (594.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 594.3/594.3 MB 30.5 MB/s  0:00:19
+Collecting nvidia-cufft-cu12==11.3.3.83 (from torch==2.8.0)
+  Downloading nvidia_cufft_cu12-11.3.3.83-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (193.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 193.1/193.1 MB 29.0 MB/s  0:00:06
+Collecting nvidia-curand-cu12==10.3.9.90 (from torch==2.8.0)
+  Downloading nvidia_curand_cu12-10.3.9.90-py3-none-manylinux_2_27_x86_64.whl (63.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.6/63.6 MB 31.4 MB/s  0:00:02
+Collecting nvidia-cusolver-cu12==11.7.3.90 (from torch==2.8.0)
+  Downloading nvidia_cusolver_cu12-11.7.3.90-py3-none-manylinux_2_27_x86_64.whl (267.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 267.5/267.5 MB 29.9 MB/s  0:00:08
+Collecting nvidia-cusparse-cu12==12.5.8.93 (from torch==2.8.0)
+  Downloading nvidia_cusparse_cu12-12.5.8.93-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (288.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 288.2/288.2 MB 31.1 MB/s  0:00:09
+Collecting nvidia-cusparselt-cu12==0.7.1 (from torch==2.8.0)
+  Downloading nvidia_cusparselt_cu12-0.7.1-py3-none-manylinux2014_x86_64.whl (287.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 287.2/287.2 MB 32.3 MB/s  0:00:08
+Collecting nvidia-nccl-cu12==2.27.3 (from torch==2.8.0)
+  Downloading nvidia_nccl_cu12-2.27.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (322.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 322.4/322.4 MB 30.2 MB/s  0:00:11
+Collecting nvidia-nvtx-cu12==12.8.90 (from torch==2.8.0)
+  Downloading nvidia_nvtx_cu12-12.8.90-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (89 kB)
+Collecting nvidia-nvjitlink-cu12==12.8.93 (from torch==2.8.0)
+  Downloading nvidia_nvjitlink_cu12-12.8.93-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (39.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.3/39.3 MB 32.6 MB/s  0:00:01
+Collecting nvidia-cufile-cu12==1.13.1.3 (from torch==2.8.0)
+  Downloading nvidia_cufile_cu12-1.13.1.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 116.8 MB/s  0:00:00
+Collecting triton==3.4.0 (from torch==2.8.0)
+  Downloading triton-3.4.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.7 kB)
+Collecting numpy (from torchvision==0.23.0)
+  Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting pillow!=8.3.*,>=5.3.0 (from torchvision==0.23.0)
+  Downloading pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Requirement already satisfied: setuptools>=40.8.0 in ./miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from triton==3.4.0->torch==2.8.0) (84.2.1)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch==2.8.0)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.8.0)
+  Downloading markupsafe-3.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading torch-2.8.0%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl (889.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 889.1/889.1 MB 86.4 MB/s  0:00:08
+Downloading torchvision-0.23.0%2Bcu128-cp310-cp310-manylinux_2_28_x86_64.whl (8.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.6/8.6 MB 82.3 MB/s  0:00:00
+Downloading triton-3.4.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (155.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.4/155.4 MB 89.4 MB/s  0:00:01
+Downloading pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 64.0 MB/s  0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 68.5 MB/s  0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 16.9 MB/s  0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading filelock-4.1.0-py3-none-any.whl (133 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+Downloading networkx-3.4.2-py3-none-any.whl (1.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 52.5 MB/s  0:00:00
+Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 95.4 MB/s  0:00:00
+Installing collected packages: nvidia-cusparselt-cu12, mpmath, typing-extensions, triton, sympy, pillow, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufile-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, MarkupSafe, fsspec, filelock, nvidia-cusparse-cu12, nvidia-cufft-cu12, nvidia-cudnn-cu12, jinja2, nvidia-cusolver-cu12, torch, torchvision
+
+Successfully installed MarkupSafe-3.0.3 filelock-4.1.0 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.4.2 numpy-2.2.6 nvidia-cublas-cu12-12.8.4.1 nvidia-cuda-cupti-cu12-12.8.90 nvidia-cuda-nvrtc-cu12-12.8.93 nvidia-cuda-runtime-cu12-12.8.90 nvidia-cudnn-cu12-9.10.2.21 nvidia-cufft-cu12-11.3.3.83 nvidia-cufile-cu12-1.13.1.3 nvidia-curand-cu12-10.3.9.90 nvidia-cusolver-cu12-11.7.3.90 nvidia-cusparse-cu12-12.5.8.93 nvidia-cusparselt-cu12-0.7.1 nvidia-nccl-cu12-2.27.3 nvidia-nvjitlink-cu12-12.8.93 nvidia-nvtx-cu12-12.8.90 pillow-12.3.0 sympy-1.14.0 torch-2.8.0+cu128 torchvision-0.23.0+cu128 triton-3.4.0 typing-extensions-4.16.0
+torch 2.8.0+cu128 | cuda True | NVIDIA RTX 6000 Ada Generation
+
+===== 18:24:51 3. LingBot-Map 코드 (~/clp/lingbot-map) =====
+Cloning into 'lingbot-map'...
+Updating files:  81% (842/1028)Updating files:  82% (843/1028)Updating files:  83% (854/1028)Updating files:  84% (864/1028)Updating files:  85% (874/1028)Updating files:  86% (885/1028)Updating files:  87% (895/1028)Updating files:  88% (905/1028)Updating files:  89% (915/1028)Updating files:  90% (926/1028)Updating files:  91% (936/1028)Updating files:  92% (946/1028)Updating files:  93% (957/1028)Updating files:  94% (967/1028)Updating files:  95% (977/1028)Updating files:  96% (987/1028)Updating files:  97% (998/1028)Updating files:  98% (1008/1028)Updating files:  99% (1018/1028)Updating files: 100% (1028/1028)Updating files: 100% (1028/1028), done.
+b9dd1b1 docs: correct camera pose convention comments
+Obtaining file:///home/axcenter/clp/lingbot-map
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: Pillow in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from lingbot-map==0.1.0) (12.3.0)
+Collecting huggingface_hub (from lingbot-map==0.1.0)
+  Downloading huggingface_hub-2.4.0-py3-none-any.whl.metadata (16 kB)
+Collecting einops (from lingbot-map==0.1.0)
+  Downloading einops-0.8.2-py3-none-any.whl.metadata (13 kB)
+Collecting safetensors (from lingbot-map==0.1.0)
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting opencv-python (from lingbot-map==0.1.0)
+  Downloading opencv_python-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl.metadata (20 kB)
+Collecting tqdm (from lingbot-map==0.1.0)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting scipy (from lingbot-map==0.1.0)
+  Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+Collecting viser>=0.2.23 (from lingbot-map==0.1.0)
+  Downloading viser-1.1.1-py3-none-any.whl.metadata (6.1 kB)
+Collecting trimesh (from lingbot-map==0.1.0)
+  Downloading trimesh-5.2.1-py3-none-any.whl.metadata (13 kB)
+Collecting matplotlib (from lingbot-map==0.1.0)
+  Downloading matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (52 kB)
+Collecting onnxruntime (from lingbot-map==0.1.0)
+  Downloading onnxruntime-1.23.2-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+Collecting requests (from lingbot-map==0.1.0)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting imageio<3.0.0,>=2.0.0 (from viser>=0.2.23->lingbot-map==0.1.0)
+  Downloading imageio-2.38.0-py3-none-any.whl.metadata (9.7 kB)
+Collecting msgspec<1.0.0,>=0.18.6 (from viser>=0.2.23->lingbot-map==0.1.0)
+  Downloading msgspec-0.22.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.0 kB)
+Requirement already satisfied: numpy<3.0.0,>=1.0.0 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from viser>=0.2.23->lingbot-map==0.1.0) (2.2.6)
+Collecting rich<15.0.0,>=13.3.3 (from viser>=0.2.23->lingbot-map==0.1.0)
+  Downloading rich-14.3.4-py3-none-any.whl.metadata (18 kB)
+Requirement already satisfied: typing-extensions>=4.0.0 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from viser>=0.2.23->lingbot-map==0.1.0) (4.16.0)
+Collecting websockets<17.0.0,>=13.1 (from viser>=0.2.23->lingbot-map==0.1.0)
+  Downloading websockets-16.1.1-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.8 kB)
+Collecting zstandard<1.0.0,>=0.20.0 (from viser>=0.2.23->lingbot-map==0.1.0)
+  Downloading zstandard-0.25.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.3 kB)
+Collecting charset_normalizer<4,>=2 (from requests->lingbot-map==0.1.0)
+  Downloading charset_normalizer-3.5.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (46 kB)
+Collecting idna<4,>=2.5 (from requests->lingbot-map==0.1.0)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests->lingbot-map==0.1.0)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->lingbot-map==0.1.0)
+  Downloading certifi-2026.10.23-py3-none-any.whl.metadata (2.5 kB)
+Collecting markdown-it-py>=2.2.0 (from rich<15.0.0,>=13.3.3->viser>=0.2.23->lingbot-map==0.1.0)
+  Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich<15.0.0,>=13.3.3->viser>=0.2.23->lingbot-map==0.1.0)
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich<15.0.0,>=13.3.3->viser>=0.2.23->lingbot-map==0.1.0)
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface_hub->lingbot-map==0.1.0)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Requirement already satisfied: filelock>=3.10.0 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from huggingface_hub->lingbot-map==0.1.0) (4.1.0)
+Requirement already satisfied: fsspec>=2023.5.0 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from huggingface_hub->lingbot-map==0.1.0) (2026.9.0)
+Collecting hf-xet<2.0.0,>=1.6.0 (from huggingface_hub->lingbot-map==0.1.0)
+  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting httpx2<3,>=2.0.0 (from huggingface_hub->lingbot-map==0.1.0)
+  Downloading httpx2-2.14.0-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: packaging>=20.9 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from huggingface_hub->lingbot-map==0.1.0) (26.3)
+Collecting pyyaml>=5.1 (from huggingface_hub->lingbot-map==0.1.0)
+  Downloading pyyaml-6.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting tomli>=1.1.0 (from huggingface_hub->lingbot-map==0.1.0)
+  Downloading tomli-2.5.0-py3-none-any.whl.metadata (10 kB)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface_hub->lingbot-map==0.1.0)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpcore2==2.14.0 (from httpx2<3,>=2.0.0->huggingface_hub->lingbot-map==0.1.0)
+  Downloading httpcore2-2.14.0-py3-none-any.whl.metadata (27 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface_hub->lingbot-map==0.1.0)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.14.0->httpx2<3,>=2.0.0->huggingface_hub->lingbot-map==0.1.0)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting exceptiongroup>=1.0.2 (from anyio>=4.10->httpx2<3,>=2.0.0->huggingface_hub->lingbot-map==0.1.0)
+  Downloading exceptiongroup-1.3.2-py3-none-any.whl.metadata (7.1 kB)
+Collecting contourpy>=1.0.1 (from matplotlib->lingbot-map==0.1.0)
+  Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib->lingbot-map==0.1.0)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib->lingbot-map==0.1.0)
+  Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (125 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib->lingbot-map==0.1.0)
+  Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl.metadata (5.2 kB)
+Collecting pyparsing>=3 (from matplotlib->lingbot-map==0.1.0)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.7 (from matplotlib->lingbot-map==0.1.0)
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting six>=1.6 (from python-dateutil>=2.7->matplotlib->lingbot-map==0.1.0)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib->lingbot-map==0.1.0)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting coloredlogs (from onnxruntime->lingbot-map==0.1.0)
+  Downloading coloredlogs-15.0.1-py2.py3-none-any.whl.metadata (12 kB)
+Collecting flatbuffers (from onnxruntime->lingbot-map==0.1.0)
+  Downloading flatbuffers-25.12.19-py2.py3-none-any.whl.metadata (1.0 kB)
+Collecting protobuf (from onnxruntime->lingbot-map==0.1.0)
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+Requirement already satisfied: sympy in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from onnxruntime->lingbot-map==0.1.0) (1.14.0)
+Collecting humanfriendly>=9.1 (from coloredlogs->onnxruntime->lingbot-map==0.1.0)
+  Downloading humanfriendly-10.0-py2.py3-none-any.whl.metadata (9.2 kB)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from sympy->onnxruntime->lingbot-map==0.1.0) (1.3.0)
+Downloading viser-1.1.1-py3-none-any.whl (3.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 57.9 MB/s  0:00:00
+Downloading imageio-2.38.0-py3-none-any.whl (328 kB)
+Downloading msgspec-0.22.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (227 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (271 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading rich-14.3.4-py3-none-any.whl (310 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 44.7 MB/s  0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading trimesh-5.2.1-py3-none-any.whl (754 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 754.2/754.2 kB 27.3 MB/s  0:00:00
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+Downloading websockets-16.1.1-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (186 kB)
+Downloading zstandard-0.25.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.6/5.6 MB 75.3 MB/s  0:00:00
+Downloading certifi-2026.10.23-py3-none-any.whl (135 kB)
+Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading einops-0.8.2-py3-none-any.whl (65 kB)
+Downloading huggingface_hub-2.4.0-py3-none-any.whl (857 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 857.0/857.0 kB 32.1 MB/s  0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 77.2 MB/s  0:00:00
+Downloading httpx2-2.14.0-py3-none-any.whl (96 kB)
+Downloading httpcore2-2.14.0-py3-none-any.whl (84 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading pyyaml-6.0.3-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (770 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 770.3/770.3 kB 27.4 MB/s  0:00:00
+Downloading tomli-2.5.0-py3-none-any.whl (14 kB)
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.8/8.8 MB 84.4 MB/s  0:00:00
+Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 82.3 MB/s  0:00:00
+Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 53.5 MB/s  0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading onnxruntime-1.23.2-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (17.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 17.4/17.4 MB 95.1 MB/s  0:00:00
+Downloading coloredlogs-15.0.1-py2.py3-none-any.whl (46 kB)
+Downloading humanfriendly-10.0-py2.py3-none-any.whl (86 kB)
+Downloading flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+Downloading opencv_python-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl (79.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.2/79.2 MB 92.8 MB/s  0:00:00
+Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.7/37.7 MB 85.1 MB/s  0:00:00
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Building wheels for collected packages: lingbot-map
+  Building editable for lingbot-map (pyproject.toml): started
+  Building editable for lingbot-map (pyproject.toml): finished with status 'done'
+  Created wheel for lingbot-map: filename=lingbot_map-0.1.0-0.editable-py3-none-any.whl size=7124 sha256=bded7672cd17e1ebabc5be590f29f1237ab9b2bfd8773b74a32aedc5215fa453
+  Stored in directory: /tmp/pip-ephem-wheel-cache-yggemvo4/wheels/f9/d7/45/496c60e8ebff6a016405e4e8de82355c1bb0ef18668feeb51c
+Successfully built lingbot-map
+Installing collected packages: flatbuffers, zstandard, websockets, urllib3, tzdata, truststore, trimesh, tqdm, tomli, six, scipy, safetensors, pyyaml, pyparsing, pygments, protobuf, opencv-python, msgspec, mdurl, kiwisolver, imageio, idna, humanfriendly, hf-xet, h11, fonttools, exceptiongroup, einops, cycler, contourpy, click, charset_normalizer, certifi, requests, python-dateutil, markdown-it-py, httpcore2, coloredlogs, anyio, rich, onnxruntime, matplotlib, httpx2, viser, huggingface_hub, lingbot-map
+
+Successfully installed anyio-4.16.0 certifi-2026.10.23 charset_normalizer-3.5.2 click-8.5.1 coloredlogs-15.0.1 contourpy-1.3.2 cycler-0.12.1 einops-0.8.2 exceptiongroup-1.3.2 flatbuffers-25.12.19 fonttools-4.65.0 h11-0.16.0 hf-xet-1.8.0 httpcore2-2.14.0 httpx2-2.14.0 huggingface_hub-2.4.0 humanfriendly-10.0 idna-3.20 imageio-2.38.0 kiwisolver-1.5.1 lingbot-map-0.1.0 markdown-it-py-4.3.0 matplotlib-3.10.9 mdurl-0.1.2 msgspec-0.22.0 onnxruntime-1.23.2 opencv-python-5.1.0.95 protobuf-7.36.2 pygments-2.21.0 pyparsing-3.3.3 python-dateutil-3.0.0 pyyaml-6.0.3 requests-2.34.2 rich-14.3.4 safetensors-0.8.0 scipy-1.15.3 six-1.17.0 tomli-2.5.0 tqdm-4.70.1 trimesh-5.2.1 truststore-0.10.5 tzdata-2026.6 urllib3-2.8.0 viser-1.1.1 websockets-16.1.1 zstandard-0.25.0
+
+===== 18:25:27 4. 가속 패키지 (실패해도 진행) =====
+Collecting flashinfer-python
+  Downloading flashinfer_python-0.7.5-py3-none-any.whl.metadata (14 kB)
+Collecting apache-tvm-ffi<0.2,>=0.1.11 (from flashinfer-python)
+  Downloading apache_tvm_ffi-0.1.16-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.2 kB)
+Requirement already satisfied: click in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from flashinfer-python) (8.5.1)
+Collecting cuda-python>=12.0 (from flashinfer-python)
+  Downloading cuda_python-13.4.4-py3-none-any.whl.metadata (6.8 kB)
+Collecting cuda-tile>=1.4.0 (from flashinfer-python)
+  Downloading cuda_tile-1.7.0-cp310-cp310-manylinux2014_x86_64.whl.metadata (7.3 kB)
+Requirement already satisfied: einops in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from flashinfer-python) (0.8.2)
+Requirement already satisfied: filelock in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from flashinfer-python) (4.1.0)
+Collecting nccl-extensions>=0.1.0 (from flashinfer-python)
+  Downloading nccl_extensions-0.2.0-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (8.0 kB)
+Collecting nccl4py>=0.4.1 (from flashinfer-python)
+  Downloading nccl4py-0.6.0-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.2 kB)
+Collecting ninja (from flashinfer-python)
+  Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.4 kB)
+Requirement already satisfied: numpy in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from flashinfer-python) (2.2.6)
+Collecting nvidia-cudnn-frontend>=1.32.0 (from flashinfer-python)
+  Downloading nvidia_cudnn_frontend-1.33.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (20 kB)
+Collecting nvidia-cutlass-dsl>=4.8.0 (from flashinfer-python)
+  Downloading nvidia_cutlass_dsl-4.8.1-py3-none-any.whl.metadata (3.1 kB)
+Collecting nvidia-ml-py (from flashinfer-python)
+  Downloading nvidia_ml_py-13.615.71-py3-none-any.whl.metadata (9.7 kB)
+Requirement already satisfied: packaging>=24.2 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from flashinfer-python) (26.3)
+Collecting portalocker>=4.4.2 (from portalocker[win32]>=4.4.2->flashinfer-python)
+  Downloading portalocker-4.4.2-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: requests in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from flashinfer-python) (2.34.2)
+Collecting tabulate (from flashinfer-python)
+  Downloading tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)
+Requirement already satisfied: torch in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from flashinfer-python) (2.8.0+cu128)
+Requirement already satisfied: tqdm in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from flashinfer-python) (4.70.1)
+Requirement already satisfied: typing-extensions>=4.13 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from apache-tvm-ffi<0.2,>=0.1.11->flashinfer-python) (4.16.0)
+Collecting cuda-bindings~=13.4.4 (from cuda-python>=12.0->flashinfer-python)
+  Downloading cuda_bindings-13.4.4-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting cuda-core~=1.2.0 (from cuda-python>=12.0->flashinfer-python)
+  Downloading cuda_core-1.2.2-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.4 kB)
+Collecting cuda-pathfinder~=1.1 (from cuda-python>=12.0->flashinfer-python)
+  Downloading cuda_pathfinder-1.8.3-py3-none-any.whl.metadata (1.9 kB)
+Collecting backports.strenum (from cuda-core~=1.2.0->cuda-python>=12.0->flashinfer-python)
+  Downloading backports_strenum-1.3.1-py3-none-any.whl.metadata (3.7 kB)
+Collecting nvidia-cutlass-dsl-libs-base==4.8.1 (from nvidia-cutlass-dsl>=4.8.0->flashinfer-python)
+  Downloading nvidia_cutlass_dsl_libs_base-4.8.1-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (2.9 kB)
+Collecting nvidia-cutlass-dsl-libs-cu12==4.8.1 (from nvidia-cutlass-dsl>=4.8.0->flashinfer-python)
+  Downloading nvidia_cutlass_dsl_libs_cu12-4.8.1-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (2.9 kB)
+Requirement already satisfied: protobuf>=4.21.12 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from nvidia-cutlass-dsl-libs-base==4.8.1->nvidia-cutlass-dsl>=4.8.0->flashinfer-python) (7.36.2)
+Collecting nvidia-cutlass-dsl-libs-core==4.8.1 (from nvidia-cutlass-dsl-libs-base==4.8.1->nvidia-cutlass-dsl>=4.8.0->flashinfer-python)
+  Downloading nvidia_cutlass_dsl_libs_core-4.8.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting nvidia-cutlass-dsl-libs-cu13==4.8.1 (from nvidia-cutlass-dsl[cu13]>=4.8.0; sys_platform != "win32" or platform_machine != "ARM64"->nvidia-cudnn-frontend>=1.32.0->flashinfer-python)
+  Downloading nvidia_cutlass_dsl_libs_cu13-4.8.1-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (2.9 kB)
+Requirement already satisfied: charset_normalizer<4,>=2 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from requests->flashinfer-python) (3.5.2)
+Requirement already satisfied: idna<4,>=2.5 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from requests->flashinfer-python) (3.20)
+Requirement already satisfied: urllib3<3,>=1.26 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from requests->flashinfer-python) (2.8.0)
+Requirement already satisfied: certifi>=2023.5.7 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from requests->flashinfer-python) (2026.10.23)
+Requirement already satisfied: sympy>=1.13.3 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (1.14.0)
+Requirement already satisfied: networkx in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (3.4.2)
+Requirement already satisfied: jinja2 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (3.1.6)
+Requirement already satisfied: fsspec in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (2026.9.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.8.93 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (12.8.93)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.8.90 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (12.8.90)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.8.90 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (12.8.90)
+Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (9.10.2.21)
+Requirement already satisfied: nvidia-cublas-cu12==12.8.4.1 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (12.8.4.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.3.3.83 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (11.3.3.83)
+Requirement already satisfied: nvidia-curand-cu12==10.3.9.90 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (10.3.9.90)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.3.90 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (11.7.3.90)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.8.93 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (12.5.8.93)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.27.3 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (2.27.3)
+Requirement already satisfied: nvidia-nvtx-cu12==12.8.90 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (12.8.90)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.8.93 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (12.8.93)
+Requirement already satisfied: nvidia-cufile-cu12==1.13.1.3 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (1.13.1.3)
+Requirement already satisfied: triton==3.4.0 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from torch->flashinfer-python) (3.4.0)
+Requirement already satisfied: setuptools>=40.8.0 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from triton==3.4.0->torch->flashinfer-python) (84.2.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from sympy>=1.13.3->torch->flashinfer-python) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from jinja2->torch->flashinfer-python) (3.0.3)
+Downloading flashinfer_python-0.7.5-py3-none-any.whl (124.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 124.3/124.3 MB 92.1 MB/s  0:00:01
+Downloading apache_tvm_ffi-0.1.16-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 75.0 MB/s  0:00:00
+Downloading cuda_python-13.4.4-py3-none-any.whl (7.6 kB)
+Downloading cuda_bindings-13.4.4-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (7.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 87.9 MB/s  0:00:00
+Downloading cuda_core-1.2.2-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (6.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.5/6.5 MB 85.1 MB/s  0:00:00
+Downloading cuda_pathfinder-1.8.3-py3-none-any.whl (62 kB)
+Downloading cuda_tile-1.7.0-cp310-cp310-manylinux2014_x86_64.whl (426 kB)
+Downloading nccl_extensions-0.2.0-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (25.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 25.0/25.0 MB 94.5 MB/s  0:00:00
+Downloading nccl4py-0.6.0-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (3.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 74.7 MB/s  0:00:00
+Downloading nvidia_cudnn_frontend-1.33.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (28.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 28.4/28.4 MB 91.1 MB/s  0:00:00
+Downloading nvidia_cutlass_dsl-4.8.1-py3-none-any.whl (10 kB)
+Downloading nvidia_cutlass_dsl_libs_base-4.8.1-cp310-cp310-manylinux_2_28_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 70.2 MB/s  0:00:00
+Downloading nvidia_cutlass_dsl_libs_core-4.8.1-py3-none-any.whl (1.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 52.6 MB/s  0:00:00
+Downloading nvidia_cutlass_dsl_libs_cu12-4.8.1-cp310-cp310-manylinux_2_28_x86_64.whl (91.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 91.7/91.7 MB 94.5 MB/s  0:00:00
+Downloading nvidia_cutlass_dsl_libs_cu13-4.8.1-cp310-cp310-manylinux_2_28_x86_64.whl (92.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.0/92.0 MB 86.3 MB/s  0:00:01
+Downloading portalocker-4.4.2-py3-none-any.whl (129 kB)
+Downloading backports_strenum-1.3.1-py3-none-any.whl (8.3 kB)
+Downloading ninja-1.13.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (183 kB)
+Downloading nvidia_ml_py-13.615.71-py3-none-any.whl (58 kB)
+Downloading tabulate-0.10.0-py3-none-any.whl (39 kB)
+Installing collected packages: nvidia-ml-py, tabulate, portalocker, ninja, cuda-tile, cuda-pathfinder, backports.strenum, apache-tvm-ffi, cuda-core, cuda-bindings, nvidia-cutlass-dsl-libs-core, nccl4py, cuda-python, nvidia-cutlass-dsl-libs-base, nccl-extensions, nvidia-cutlass-dsl-libs-cu13, nvidia-cutlass-dsl-libs-cu12, nvidia-cutlass-dsl, nvidia-cudnn-frontend, flashinfer-python
+
+Successfully installed apache-tvm-ffi-0.1.16 backports.strenum-1.3.1 cuda-bindings-13.4.4 cuda-core-1.2.2 cuda-pathfinder-1.8.3 cuda-python-13.4.4 cuda-tile-1.7.0 flashinfer-python-0.7.5 nccl-extensions-0.2.0 nccl4py-0.6.0 ninja-1.13.2 nvidia-cudnn-frontend-1.33.0 nvidia-cutlass-dsl-4.8.1 nvidia-cutlass-dsl-libs-base-4.8.1 nvidia-cutlass-dsl-libs-core-4.8.1 nvidia-cutlass-dsl-libs-cu12-4.8.1 nvidia-cutlass-dsl-libs-cu13-4.8.1 nvidia-ml-py-13.615.71 portalocker-4.4.2 tabulate-0.10.0
+Collecting onnxruntime-gpu
+  Downloading onnxruntime_gpu-1.23.2-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.4 kB)
+Requirement already satisfied: coloredlogs in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from onnxruntime-gpu) (15.0.1)
+Requirement already satisfied: flatbuffers in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from onnxruntime-gpu) (25.12.19)
+Requirement already satisfied: numpy>=1.21.6 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from onnxruntime-gpu) (2.2.6)
+Requirement already satisfied: packaging in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from onnxruntime-gpu) (26.3)
+Requirement already satisfied: protobuf in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from onnxruntime-gpu) (7.36.2)
+Requirement already satisfied: sympy in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from onnxruntime-gpu) (1.14.0)
+Requirement already satisfied: humanfriendly>=9.1 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from coloredlogs->onnxruntime-gpu) (10.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /home/axcenter/miniconda3/envs/lingbot-map/lib/python3.10/site-packages (from sympy->onnxruntime-gpu) (1.3.0)
+Downloading onnxruntime_gpu-1.23.2-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (300.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 300.5/300.5 MB 83.3 MB/s  0:00:03
+Installing collected packages: onnxruntime-gpu
+Successfully installed onnxruntime-gpu-1.23.2
+
+===== 18:26:03 5. 체크포인트 다운로드 (HF robbyant/lingbot-map, 약 4.6GB) =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+저장소 파일: ['.gitattributes', 'README.md', 'assets/teaser.png', 'lingbot-map-long.pt', 'lingbot-map-stage1.pt', 'lingbot-map.pt', 'skyseg_batch.onnx']
+받음: /home/axcenter/clp/lingbot-map/checkpoints/lingbot-map.pt
+total 4.4G
+-rw-rw-r-- 1 axcenter axcenter 4.4G Nov 20 18:27 lingbot-map.pt
+
+===== 18:27:06 6. 확인 =====
+usage: demo.py [-h] [--image_folder IMAGE_FOLDER] [--video_path VIDEO_PATH]
+               [--fps FPS] [--first_k FIRST_K] [--stride STRIDE]
+               [--rotate_clockwise_90] --model_path MODEL_PATH
+               [--image_size IMAGE_SIZE] [--patch_size PATCH_SIZE]
+               [--mode {streaming,windowed}] [--enable_3d_rope]
+               [--max_frame_num MAX_FRAME_NUM]
+               [--num_scale_frames NUM_SCALE_FRAMES]
+               [--keyframe_interval KEYFRAME_INTERVAL]
+               [--kv_cache_sliding_window KV_CACHE_SLIDING_WINDOW]
+               [--camera_num_iterations CAMERA_NUM_ITERATIONS] [--use_sdpa]
+               [--compile] [--offload_to_cpu | --no-offload_to_cpu]
+               [--window_size WINDOW_SIZE] [--overlap_size OVERLAP_SIZE]
+               [--overlap_keyframes OVERLAP_KEYFRAMES] [--port PORT]
+               [--conf_threshold CONF_THRESHOLD]
+               [--downsample_factor DOWNSAMPLE_FACTOR]
+               [--point_size POINT_SIZE] [--mask_sky] [--sky_model SKY_MODEL]
+               [--sky_mask_dir SKY_MASK_DIR]
+               [--sky_mask_visualization_dir SKY_MASK_VISUALIZATION_DIR]
+               [--export_preprocessed EXPORT_PREPROCESSED]
+
+LingBot-MAP: Streaming 3D Reconstruction Demo
+
+options:
+  -h, --help            show this help message and exit
+  --image_folder IMAGE_FOLDER
+  --video_path VIDEO_PATH
+  --fps FPS
+  --first_k FIRST_K
+  --stride STRIDE
+  --rotate_clockwise_90
+                        Rotate source images 90° clockwise before
+                        preprocessing (crop/resize then operates on the
+                        rotated aspect ratio)
+  --model_path MODEL_PATH
+  --image_size IMAGE_SIZE
+  --patch_size PATCH_SIZE
+  --mode {streaming,windowed}
+                        streaming: frame-by-frame with KV cache; windowed:
+                        overlapping windows for long sequences
+  --enable_3d_rope
+  --max_frame_num MAX_FRAME_NUM
+  --num_scale_frames NUM_SCALE_FRAMES
+  --keyframe_interval KEYFRAME_INTERVAL
+                        Every N-th frame after scale frames is kept as a
+                        keyframe. 1 = every frame. Streaming: if unset, auto-
+                        selected (1 when num_frames <= 320, else
+                        ceil(num_frames / 320)) to bound KV cache. Windowed:
+                        defaults to 1; --window_size counts keyframes, so
+                        values >1 expand each window's actual-frame coverage
+                        to scale_frames + (window_size - scale_frames) *
+                        keyframe_interval.
+  --kv_cache_sliding_window KV_CACHE_SLIDING_WINDOW
+  --camera_num_iterations CAMERA_NUM_ITERATIONS
+                        Camera head iterative-refinement steps. Default 4; set
+                        1 for faster inference (skips 3 refinement passes at a
+                        small accuracy cost).
+  --use_sdpa            Use SDPA backend (no flashinfer needed). Default:
+                        FlashInfer
+  --compile             torch.compile hot modules (reduce-overhead) with a
+                        CUDA-graph warmup. Streaming mode only; ~5 FPS faster
+flashinfer-python            0.7.5
+lingbot-map                  0.1.0        /home/axcenter/clp/lingbot-map
+onnxruntime                  1.23.2
+onnxruntime-gpu              1.23.2
+torch                        2.8.0+cu128
+torchvision                  0.23.0+cu128
+
+===== 완료: 2026-11-20 18:27:09 =====

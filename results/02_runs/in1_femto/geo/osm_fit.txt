@@ -1,0 +1,1 @@
+/home/axcenter/Desktop/CLP/02_runs/in1_femto: 회전 7.0°, 크기 x1.000, 이동 (15.3, 35.5) m, 경로가 건물 안에 든 비율 99.3%, 시작 지점-입구 GPS 거리 2.6 m
