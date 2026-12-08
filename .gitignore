@@ -1,9 +1,9 @@
-# 영상, 추출 결과, 점구름은 용량이 커서 저장소에 넣지 않음
-01_raw/
-02_runs/
-03_merged/
-logs/
-tools/
+# 영상, 추출 결과, 점구름은 용량이 커서 저장소에 넣지 않음 (점구름·3DGS 모델은 Release "data-1208")
+/01_raw/
+/02_runs/
+/03_merged/
+/logs/
+/tools/
 *.mkv
 *.mp4
 *.insv
@@ -18,5 +18,7 @@ scripts/clp_agent.sh
 scripts/clp_git_push.sh
 scripts/clp_git_login.sh
 scripts/clp_kas_push.sh
-# 투어에서 보여주는 영상은 올림
+# 투어·결과에서 보여주는 짧은 영상은 올림
 !indoor_tour/videos/*.mp4
+!results/06_gs/f2_wing_g_sh3/*.mp4
+!results/07_tour/*check*.mp4
