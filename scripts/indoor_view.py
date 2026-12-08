@@ -25,6 +25,7 @@ ap.add_argument("--runs", nargs="+", required=True)
 ap.add_argument("--merged", default="", help="(안 씀: 세트별 점구름 RUN/cloud/map_scaled.ply 사용)")
 ap.add_argument("--labels", required=True, help="seg_labels_ade.json (사람 라벨 찾기)")
 ap.add_argument("--gs", nargs="*", default=[], help="층:params.pt[@E0,E1,N0,N1] (예: 2:06_gs/f2_wing_c/dense/params.pt@-23,-14,12,44 — 학습한 구간 안에서만 3DGS, 밖은 영상 따라가기)")
+ap.add_argument("--gs_dir", default="", help="구간별 3DGS 폴더 (06_gs/all): 하위 폴더마다 box.json + dense/params.pt 를 모두 읽음")
 ap.add_argument("--port", type=int, default=8090)
 ap.add_argument("--floor_h", type=float, default=4.0)
 ap.add_argument("--cam_h", type=float, default=1.5)
@@ -485,33 +486,63 @@ def render_box(f, C, R, K, w, h):
     return out, [S["info"][k] for k in cand]
 
 
-# ---------- 가우시안 (있는 층만)
+# ---------- 가우시안 (있는 층만, 층마다 구간 여러 개)
 GS = {}
-if a.gs:
+
+
+def load_gs(fl_, pth, box, prio, name):
+    sd = torch.load(pth, map_location=dev)
+    G = {k: v.float() for k, v in sd.items()}
+    GS.setdefault(fl_, []).append(dict(q=F.normalize(G["quats"], dim=-1), s=torch.exp(G["scales"]), o=torch.sigmoid(G["opacities"]),
+                                       c=torch.cat([G["sh0"], G["shN"]], 1), m=G["means"], box=box, prio=prio, name=name))
+    print(f"{fname(fl_)} 가우시안 {name}: {len(G['means']):,}개" + (f" (구간 E {box[0]:g}~{box[1]:g}, N {box[2]:g}~{box[3]:g})" if box else ""), flush=True)
+
+
+if a.gs or a.gs_dir:
     from gsplat import rasterization  # noqa: E402
-    for spec in a.gs:
+    for spec in a.gs:                                              # 직접 지정한 모델이 우선 (예: 2층 서쪽 날개 최종 모델)
         fl_, pth = spec.split(":", 1)
         box = None
         if "@" in pth:
             pth, bs = pth.rsplit("@", 1)
             box = [float(x) for x in bs.split(",")]
-        sd = torch.load(pth, map_location=dev)
-        G = {k: v.float() for k, v in sd.items()}
-        GS[int(fl_)] = dict(q=F.normalize(G["quats"], dim=-1), s=torch.exp(G["scales"]), o=torch.sigmoid(G["opacities"]),
-                            c=torch.cat([G["sh0"], G["shN"]], 1), m=G["means"], box=box)
-        print(f"{fname(int(fl_))} 가우시안 {len(G['means']):,}개" + (f" (구간 E {box[0]:g}~{box[1]:g}, N {box[2]:g}~{box[3]:g} 안에서만)" if box else ""))
+        load_gs(int(fl_), pth, box, 1, os.path.basename(os.path.dirname(os.path.dirname(pth))))
+    if a.gs_dir and os.path.isdir(a.gs_dir):                         # 구간별로 학습한 모델 전부
+        for d in sorted(os.listdir(a.gs_dir)):
+            bj, pt = os.path.join(a.gs_dir, d, "box.json"), os.path.join(a.gs_dir, d, "dense", "params.pt")
+            if os.path.exists(bj) and os.path.exists(pt):
+                try:
+                    info = json.load(open(bj))
+                    load_gs(int(info["floor"]), pt, [float(x) for x in info["box"]], 0, d)
+                except Exception as e:
+                    print(f"3DGS {d} 읽기 실패: {e}", flush=True)
+            torch.cuda.empty_cache()
+
+
+def gs_pick(f, x, y):
+    """이 위치를 그릴 3DGS 구간: 상자 안인 것 중 직접 지정한 모델 우선, 그다음 상자 가장자리에서 가장 먼 것"""
+    best, bk = None, None
+    for g in GS.get(f, []):
+        b = g["box"]
+        if b is None:
+            inner = 1e3
+        elif b[0] <= x <= b[1] and b[2] <= y <= b[3]:
+            inner = min(x - b[0], b[1] - x, y - b[2], b[3] - y)
+        else:
+            continue
+        key = (g["prio"], inner)
+        if bk is None or key > bk:
+            best, bk = g, key
+    return best
 
 
 def gs_ok(f, x, y):
     """이 위치에서 3DGS로 그릴 수 있나 (학습한 구간 안)"""
-    if f not in GS:
-        return False
-    b = GS[f]["box"]
-    return b is None or (b[0] <= x <= b[1] and b[2] <= y <= b[3])
+    return gs_pick(f, x, y) is not None
 
 
-def render_gs(f, V, K, w, h):
-    g = GS[f]
+def render_gs(f, V, K, w, h, x=None, y=None):
+    g = gs_pick(f, x, y) if x is not None else GS[f][0]
     img, _, _ = rasterization(g["m"], g["q"], g["s"], g["o"], g["c"], V[None], K[None], w, h,
                               sh_degree=int(round(math.sqrt(g["c"].shape[1]))) - 1, packed=False,
                               near_plane=0.05, far_plane=60.0, backgrounds=torch.ones(1, 3, device=dev) * 0.85)
@@ -778,7 +809,7 @@ def render(f, x, y, yaw, pitch, w, h, mode, z=None, raw=False):
         if mode == "gs" and f in GS:
             DBG["gs"] = "in"
             V = np.eye(4); V[:3, :3] = R.T; V[:3, 3] = -R.T @ C
-            out, used = render_gs(f, torch.tensor(V, dtype=torch.float32, device=dev), K, w, h), []
+            out, used = render_gs(f, torch.tensor(V, dtype=torch.float32, device=dev), K, w, h, x, y), []
         elif mode == "box":
             out, used = render_box(f, torch.tensor(C, dtype=torch.float32, device=dev), torch.tensor(R, dtype=torch.float32, device=dev), K, w, h)
         else:
@@ -807,7 +838,8 @@ def grid_json(f):
                 start=[float(sx), float(sy), math.atan2(d[1], d[0])],
                 rail=base64.b64encode(np.packbits(D["rail"].astype(np.uint8)).tobytes()).decode(),
                 sk=base64.b64encode(np.packbits(D["sk"].astype(np.uint8)).tobytes()).decode(),
-                nodes=D["nodes"], stairs=stair_links(f), gs=f in GS, gsbox=GS[f]["box"] if f in GS else None, axis=TH0)
+                nodes=D["nodes"], stairs=stair_links(f), gs=bool(GS.get(f)), gsbox=GS[f][0]["box"] if GS.get(f) else None,
+                gsboxes=[g["box"] for g in GS.get(f, []) if g["box"]], axis=TH0)
 
 
 PAGE = r"""<!doctype html><html lang="ko"><meta charset="utf-8"><title>2호관 실내</title>
@@ -820,7 +852,7 @@ select,input{vertical-align:middle}</style>
 <img id="v"><img id="v2" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none"><canvas id="mm"></canvas><div id="st"></div>
 <div id="hud"><b>2호관 <span id="fl"></span></b> · 층 바로가기 <select id="sel"></select><br>
 ↑↓ / W S: 앞뒤 · ←→ / A D: 돌기 · Q E: 옆걸음 · 마우스 끌기: 둘러보기 · <b>N / B: 앞·뒤 지점으로</b> · <b>F: 계단</b> · <b>R: 곧게 걷기/자유</b> · <span id="mk"></span><br>
-이동: <span id="rm"></span> · <span id="nd"></span><br>
+<b>미니맵 클릭: 그 자리로 이동</b> · 이동: <span id="rm"></span> · <span id="nd"></span><br>
 화면: <span id="md"></span><br>
 속도 <input id="sp" type="range" min="0.3" max="4" step="0.1" value="1.4"> <span id="spv"></span> m/s · <span id="pos"></span></div>
 <script>
@@ -828,11 +860,23 @@ let LASTTURN=0,VCOV=1,VDIR=null,G=null,bits=null,rbits=null,skb=null,S={x:0,y:0,
 const dec=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));function bit(b,gx,gy){if(gx<0||gy<0||gx>=G.w||gy>=G.h)return 0;const k=gy*G.w+gx;return (b[k>>3]>>(7-(k&7)))&1}
 const v=document.getElementById('v'),mm=document.getElementById('mm'),sel=document.getElementById('sel'),st=document.getElementById('st');
 async function setFloor(f,pos){const r=await fetch('/grid?f='+f);G=await r.json();bits=dec(G.free);rbits=dec(G.rail);skb=dec(G.sk);TGT=null;mimg.src=G.map;
- const MS=Math.min(1,260/Math.max(G.w,G.h*1.2));mm.width=G.w*MS;mm.height=G.h*MS;mm.MS=MS;
+ const MS=Math.min(1.6,380/Math.max(G.w,G.h*1.2));mm.width=G.w*MS;mm.height=G.h*MS;mm.MS=MS;
  if(pos){S.x=pos[0];S.y=pos[1];S.yaw=pos[2]}else{S.x=G.start[0];S.y=G.start[1];S.yaw=G.start[2]}S.pitch=0;
  document.getElementById('fl').textContent=G.name;sel.innerHTML=G.floors.map(([k,n])=>`<option value="${k}" ${k==G.floor?'selected':''}>${n}</option>`).join('');
- document.getElementById('mk').textContent=(G.gs?'M: 영상 따라가기 ↔ 가우시안(3DGS)':'')+' · Shift+M: 비교용 옛 방식';if(!G.gs&&MODE==2)MODE=0;dirty=1}
+ document.getElementById('mk').textContent=(G.gs?'M: 영상 따라가기 ↔ 가우시안(3DGS, 지도의 초록 상자 안)':'이 층은 3DGS 없음')+' · Shift+M: 비교용 옛 방식';if(!G.gs&&MODE==2)MODE=0;dirty=1}
 sel.onchange=()=>setFloor(+sel.value);
+mm.style.cursor='crosshair';mm.title='지도를 누르면 그 자리로 이동';
+mm.addEventListener('click',e=>{if(!G||playing)return;const r=mm.getBoundingClientRect(),MS=mm.MS;   // 미니맵 클릭 → 그 자리(가장 가까운 걸을 수 있는 곳)로 이동
+ const px=(e.clientX-r.left)*mm.width/r.width,py=(e.clientY-r.top)*mm.height/r.height;
+ const gx0=Math.floor(px/MS),gy0=Math.floor((mm.height-py)/MS);let b=null;
+ for(let rr=0;rr<=80&&!b;rr++)for(let dy=-rr;dy<=rr&&!b;dy++)for(let dx=-rr;dx<=rr;dx++){if(Math.max(Math.abs(dx),Math.abs(dy))!==rr)continue;
+  if(bit(bits,gx0+dx,gy0+dy)){b=[G.x0+(gx0+dx+0.5)*G.res,G.y0+(gy0+dy+0.5)*G.res];break}}
+ if(b){S.x=b[0];S.y=b[1];TGT=null;
+  // 바라보는 방향: 건물 축 네 방향 중 지금 방향과 가까우면서 앞이 트인 쪽 (벽을 보고 서지 않게)
+  let by=S.yaw,bs=-1e9;for(let k=0;k<4;k++){const yw=G.axis+k*Math.PI/2;let run=0;
+   for(let d=0.2;d<15;d+=0.2){if(!walk(S.x+Math.cos(yw)*d,S.y+Math.sin(yw)*d))break;run=d}
+   const dd=Math.abs(Math.atan2(Math.sin(yw-S.yaw),Math.cos(yw-S.yaw)));const sc=Math.min(run,8)-dd*1.5;if(sc>bs){bs=sc;by=yw}}
+  S.yaw=by;S.pitch=0;dirty=1}});
 function walk(x,y){const gx=Math.floor((x-G.x0)/G.res),gy=Math.floor((y-G.y0)/G.res);return bit(bits,gx,gy)}
 function tryMove(dx,dy){const n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/0.04));let moved=false;   // 4 cm씩 나눠 확인 → 벽을 건너뛰지 못함
  for(let i=0;i<n;i++){const ex=dx/n,ey=dy/n;if(walk(S.x+ex,S.y+ey)){S.x+=ex;S.y+=ey;moved=true}else if(walk(S.x+ex,S.y)){S.x+=ex;moved=true}else if(walk(S.x,S.y+ey)){S.y+=ey;moved=true}else break}return moved}
@@ -890,7 +934,7 @@ function step(t){const dt=Math.min(0.1,(t-last)/1000);last=t;requestAnimationFra
  const c=mm.getContext('2d'),MS=mm.MS;c.drawImage(mimg,0,0,mm.width,mm.height);
  for(const q of G.nodes){c.fillStyle=/갈림길|코너|끝/.test(q.kind)?'#c0c':/관심/.test(q.kind)?'#e90':'#36c';c.fillRect((q.x-G.x0)/G.res*MS-1.5,mm.height-(q.y-G.y0)/G.res*MS-1.5,3,3)}
  for(const q of G.stairs){c.fillStyle='#0a5';c.fillRect((q.x-G.x0)/G.res*MS-4,mm.height-(q.y-G.y0)/G.res*MS-4,8,8)}
- if(G.gsbox){const b=G.gsbox;c.strokeStyle='#0b0';c.lineWidth=MODE==2?3:1.5;c.setLineDash(MODE==2?[]:[4,3]);
+ for(const b of (G.gsboxes||[])){c.strokeStyle='#0b0';c.lineWidth=MODE==2?2.5:1.2;c.setLineDash(MODE==2?[]:[4,3]);
   c.strokeRect((b[0]-G.x0)/G.res*MS,mm.height-(b[3]-G.y0)/G.res*MS,(b[1]-b[0])/G.res*MS,(b[3]-b[2])/G.res*MS);c.setLineDash([])}
  const px=(S.x-G.x0)/G.res*MS,py=mm.height-(S.y-G.y0)/G.res*MS;c.fillStyle='#e22';c.beginPath();c.arc(px,py,5,0,7);c.fill();
  c.strokeStyle='#e22';c.lineWidth=2;c.beginPath();c.moveTo(px,py);c.lineTo(px+Math.cos(S.yaw)*14,py-Math.sin(S.yaw)*14);c.stroke();

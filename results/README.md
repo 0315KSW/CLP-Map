@@ -37,3 +37,5 @@ https://github.com/0315KSW/CLP-Map/releases/tag/data-1208
 - 2층 서쪽 날개 3DGS 최종 모델 (gaussians.ply, params.pt)
 
 원본 촬영 영상(Femto mkv, X3 mp4·insv, 합계 30 GB 이상)은 용량과 개인정보(지나가는 사람) 때문에 올리지 않았다.
+
+- `06_gs/all/`: 전 층 3DGS 구간별 학습 결과 (summary.txt = 구간별 점수, 구간마다 report·시험 그림 2장: 왼쪽 실제 사진, 오른쪽 3DGS)

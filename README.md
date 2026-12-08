@@ -119,7 +119,23 @@ Windows는 `indoor_tour\run.bat` 을 더블클릭한다. 캠퍼스 투어와 같
 ![학습에 안 쓴 실제 사진(왼쪽)과 같은 자리를 3DGS로 그린 것(오른쪽)](docs/images/gs_test.jpg)
 
 - 고른 시점 다듬기(`gs_train.py --show_views`): 1단계가 고른 시점 17개를 복도 가운데로 평균 1.27 m 옮기고 건물 축 방향으로 세워 다시 그림 → 16개 반듯, 1개는 사진이 적은 구간 끝이라 뭉개짐. 갈림길 옆처럼 찍은 적 없는 방향은 흐림
-- 뷰어(`clp_indoor_view.sh`): 지하 1층~5층 1인칭 이동, 2층 서쪽 날개에서 M = 3DGS
+- 뷰어(`clp_indoor_view.sh`): 지하 1층~5층 1인칭 이동, 미니맵을 누르면 그 자리로 이동, 3DGS를 학습한 구간(지도의 초록 상자)에서 M = 3DGS
+
+### 전 층 3DGS: 구간별 학습 (`clp_gs_all.sh`)
+한 층을 통째로 학습하면 가우시안이 모자라 흐려져서(2층 전체 15.9 dB), 층마다 찍은 곳을 약 36 × 28 m 구간(4 m 겹침)으로 나눠 구간마다 따로 학습했다. 설정은 위 최종 모델과 같음 (층마다 번들 조정, 테두리 빼기, AbsGS, SH 3차, 사진 전부, 3만 번). 구간당 10~30분, 23구간 약 6시간 (RTX 6000 Ada).
+
+| 층 | 구간 | 시험 PSNR (자세·밝기 맞춘 뒤, dB) |
+|---|---|---|
+| 지하 1층 | 2 | 28.2 ~ 31.3 |
+| 1층 | 5 | 30.2 ~ 31.1, 가운데 로비만 24.0 |
+| 2층 | 5 | 29.8 ~ 31.1 |
+| 3층 | 5 | 28.5 ~ 32.0 |
+| 4층 | 3 | 28.5 ~ 31.7 |
+| 5층 | 3 | 28.7 ~ 32.3 |
+
+- 23구간 중 22구간이 28 dB 이상 (가우시안 합계 약 3,690만 개). 구간별 보고서·시험 그림은 `results/06_gs/all/`
+- 1층 가운데 로비는 넓은 유리 홀이라 반사·투과가 많아 24.0 dB로 낮음
+- 뷰어는 `06_gs/all/*/box.json` + `dense/params.pt` 를 모두 읽어서, 서 있는 자리의 구간 모델로 그림 (2층 서쪽 날개는 위 최종 모델이 우선)
 
 ### 1단계 독립 검증 (`clp_gs6.sh`)
 덮는 비율은 고를 때 쓴 기준으로 다시 잰 값이라, 고른 시점만으로 3DGS를 학습해 같은 시험 사진을 얼마나 잘 그리는지 따로 비교했다 (2층 전체, 시험 사진 217장, PSNR dB, 자세·밝기 맞춘 뒤).
@@ -138,6 +154,7 @@ Windows는 `indoor_tour\run.bat` 을 더블클릭한다. 캠퍼스 투어와 같
 bash scripts/clp_in5.sh            # 루프 클로저 → 점구름·지도 다시 (약 25분)
 bash scripts/clp_views2.sh fast    # 보정한 지도로 시점 고르기
 bash scripts/clp_indoor_tour.sh    # 층별 투어 영상 (07_tour/)
+bash scripts/clp_gs_all.sh         # 전 층 3DGS 구간별 학습 (약 6시간, 다시 돌리면 이어서)
 bash scripts/clp_gs5.sh            # 2층 서쪽 날개 3DGS (번들 조정 + 학습 + 평가)
 bash scripts/clp_gs6.sh            # 1단계 독립 검증 (세트별 3DGS)
 bash scripts/clp_indoor_view.sh 2  # 실내 1인칭 뷰어 → http://localhost:8090
@@ -351,7 +368,7 @@ indoor_tour/  2호관 실내 투어 (층별 투어 영상, 3D 점구름, 3DGS �
 03_merged_x3/ merged_enu.ply (Femto 두 주행 + X3 6방향)
 03_merged_in/ indoor_enu.ply (2호관 실내, 라벨 포함)
 05_views/  시점 고르기 결과 (metrics.txt, floor_*.png, stairs.png, views_ours.json)
-06_gs/     3DGS 모델·평가 (f2_wing_g_sh3 = 최종, f2_sets_masked = 독립 검증)
+06_gs/     3DGS 모델·평가 (f2_wing_g_sh3 = 최종, all = 전 층 구간별, f2_sets_masked = 독립 검증)
 07_tour/   층별 투어 영상
 scripts/   이 저장소의 scripts/
 logs/
@@ -419,6 +436,7 @@ tools/lingbot-map/  LingBot-Map 코드와 체크포인트
 | `gs_ba.py` | 3DGS 학습 전 번들 조정 (pycolmap, Cauchy) |
 | `gs_train.py` | 3DGS 학습·평가 (gsplat, AbsGS, 깊이 손실, 자세·밝기 보정, 테두리 제외, 시점 다듬기 `--show_views`) |
 | `clp_gs.sh` ~ `clp_gs6.sh` | 3DGS 실험 단계별 실행 (구간 학습, 번들 조정, 최종 모델, 독립 검증) |
+| `clp_gs_all.sh` | 전 층 3DGS 구간별 학습 (층마다 번들 조정 → 구간마다 학습, 결과 `06_gs/all/`) |
 | `gs_colmap.py`, `clp_colmap.sh` | COLMAP 자세와 비교 실험 |
 | `gs_view.py`, `clp_gs_view.sh` | 3DGS 단독 1인칭 뷰어 |
 | `ply_small.py`, `ply_floors.py` | 웹 3D 보기용 점구름 줄이기·층 나누기 |
@@ -460,7 +478,7 @@ bash scripts/clp_view.sh merged_x3 # 3D로 보기
 ## 앞으로 할 일
 
 - 360 카메라(X3)로 모든 방향을 찍어 3DGS의 갈림길 옆·뒤돌아보기 해결
-- 구간별 학습으로 2호관 전 층 3DGS
+- 1층 가운데 로비(넓은 유리 홀) 3DGS 화질 개선
 - 시점 중요도를 화질 검증과 함께 다듬기 (지금은 보여주기 기준으로는 54% 줄임, 3DGS 학습 기준으로는 일정 간격과 같은 수준)
 - 캠퍼스(실외)에도 시점 고르기 적용 (갈림길 기준을 도로망으로)
 - 캠퍼스 투어 사진 정리 (그림자, 도보 사진 아래쪽 장비, 차량 사진 아래쪽 보닛)
