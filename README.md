@@ -464,6 +464,7 @@ tools/lingbot-map/  LingBot-Map 코드와 체크포인트
 | `gs_view.py`, `clp_gs_view.sh` | 3DGS 단독 1인칭 뷰어 |
 | `gs_dollhouse.py`, `gs_views.py` | 층별 3DGS를 천장을 잘라 위에서 본 모형 그림, 정해진 자리에서 본 장면 그림 (`results/06_gs/dollhouse/`, `views_pick/`) |
 | `gs_floor_splat.py`, `gs_starts.py` | 구간 3DGS를 층마다 합쳐 브라우저용 `.splat`으로 저장, 층별 시작 자리 후보 고르기 |
+| `gs_walk.py`, `gs_border_cmp.py` | 층별 복도를 걷는 3DGS 영상, 검은 테두리를 빼기 전과 후 비교 그림 (`results/06_gs/walk/`, `border_cmp/`) |
 | `ply_small.py`, `ply_floors.py` | 웹 3D 보기용 점구름 줄이기·층 나누기 |
 
 나머지 `clp_*.sh`(`probe`, `step1`, `step2`, `drives`, `speed`, `compare`)는 초기 확인과 비교 실험용이다.
