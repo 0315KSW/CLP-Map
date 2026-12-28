@@ -462,6 +462,8 @@ tools/lingbot-map/  LingBot-Map 코드와 체크포인트
 | `clp_gs_all.sh` | 전 층 3DGS 구간별 학습 (층마다 번들 조정 → 구간마다 학습, 결과 `06_gs/all/`) |
 | `gs_colmap.py`, `clp_colmap.sh` | COLMAP 자세와 비교 실험 |
 | `gs_view.py`, `clp_gs_view.sh` | 3DGS 단독 1인칭 뷰어 |
+| `gs_dollhouse.py`, `gs_views.py` | 층별 3DGS를 천장을 잘라 위에서 본 모형 그림, 정해진 자리에서 본 장면 그림 (`results/06_gs/dollhouse/`, `views_pick/`) |
+| `gs_floor_splat.py`, `gs_starts.py` | 구간 3DGS를 층마다 합쳐 브라우저용 `.splat`으로 저장, 층별 시작 자리 후보 고르기 |
 | `ply_small.py`, `ply_floors.py` | 웹 3D 보기용 점구름 줄이기·층 나누기 |
 
 나머지 `clp_*.sh`(`probe`, `step1`, `step2`, `drives`, `speed`, `compare`)는 초기 확인과 비교 실험용이다.

@@ -27,6 +27,8 @@
 | `f2_wing_c`, `f2_wing_blur`, `f2_wing_rs` | 구간 C (AbsGS·바늘 벌점), 흔들림 모델, 롤링 셔터 모델 |
 | `f2_wing_g`, `f2_wing_g_sh3`, `f2_wing_h` | 검은 테두리 제외(G), + SH 3차·사진 2배(최종), 5만 번 학습(H, 안 씀) |
 | `f2_sets_loop`, `f2_sets_masked` | 1단계 독립 검증 (고른 시점만으로 학습) — masked 가 최종 |
+| `dollhouse` | 층별 3DGS 모델을 천장을 잘라 위에서 비스듬히 본 그림 (지하 1층~5층, 2층 서쪽 날개) |
+| `views_pick` | 층마다 정해진 자리와 방향에서 3DGS로 그린 장면 16장과 자리 목록(poses.json). 찍은 사진이 적은 방향은 흐리거나 뭉개짐 |
 
 ## Release data-1208 (큰 파일)
 
