@@ -22,3 +22,5 @@ scripts/clp_kas_push.sh
 !indoor_tour/videos/*.mp4
 !results/06_gs/f2_wing_g_sh3/*.mp4
 !results/07_tour/*check*.mp4
+# 면담 자료는 저장소에 넣지 않음 (파일은 작업 폴더에만 보관)
+results/00_docs/meeting_*/
